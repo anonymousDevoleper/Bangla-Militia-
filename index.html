@@ -245,6 +245,45 @@
   #l1Hint.show { display: block; opacity: 1; transform: translate(-50%, 0); }
   body.touch #l1Hint { bottom: calc(178px + var(--pad-b)); }
 
+  /* Level 1 opening incident: story panels before the first fight */
+  #introOverlay {
+    position: absolute; inset: 0; z-index: 30; display: none;
+    background: #0b1622; cursor: pointer; touch-action: manipulation;
+  }
+  #introOverlay.open { display: block; }
+  #introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #introCaption {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: calc(34px + var(--pad-b)); width: min(880px, 92%);
+    background: rgba(8,20,32,.88); border: 1px solid rgba(255,157,46,.6);
+    border-radius: 16px; color: #fff; text-align: center;
+    font-size: clamp(16px, 3.4vh, 23px); font-weight: 700; line-height: 1.5;
+    padding: 14px 26px; pointer-events: none;
+    box-shadow: 0 14px 34px rgba(0,0,0,.5);
+  }
+  #introCaption .introTitle { color: #ffb03a; display: block; font-size: .82em; letter-spacing: .04em; margin-bottom: 2px; }
+  #introSkip {
+    position: absolute; z-index: 2;
+    top: calc(14px + var(--pad-t)); right: calc(14px + var(--pad-r));
+    font-family: "Hind Siliguri", sans-serif; font-weight: 700; font-size: 16px;
+    color: #14240a; background: linear-gradient(180deg, #ffc46b, #ff9d2e);
+    border: none; border-radius: 999px; padding: 10px 22px; min-height: 44px;
+    cursor: pointer; box-shadow: 0 4px 0 #b35f0e, 0 10px 22px rgba(0,0,0,.45);
+    touch-action: manipulation;
+  }
+  #introSkip:active { transform: translateY(3px); box-shadow: 0 1px 0 #b35f0e; }
+  #introDots {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: calc(12px + var(--pad-b)); display: flex; gap: 8px; pointer-events: none;
+  }
+  #introDots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.35); display: block; }
+  #introDots i.on { background: #ff9d2e; }
+  #introTapHint {
+    position: absolute; left: calc(16px + var(--pad-l)); top: calc(16px + var(--pad-t));
+    color: rgba(235,245,252,.85); font-size: 13.5px; font-weight: 600;
+    background: rgba(8,20,32,.55); padding: 5px 12px; border-radius: 999px; pointer-events: none;
+  }
+
   /* ---------- Touch controls: fixed sticks, Mini Militia layout ---------- */
   .touchUI { display: none; }
   body.touch.playing .touchUI { display: block; }
@@ -1392,6 +1431,14 @@
       </div>
     </div>
   </div>
+
+  <div id="introOverlay" role="dialog" aria-label="গল্পের শুরু">
+    <canvas id="introCanvas"></canvas>
+    <div id="introTapHint">চাপ দিলে পরের ছবি</div>
+    <button id="introSkip" type="button">এড়িয়ে যাও ▸</button>
+    <div id="introCaption"></div>
+    <div id="introDots"></div>
+  </div>
 </div>
 
 <script>
@@ -1786,6 +1833,7 @@
     if (player.thrusting || player.vy < -330) l1.flew = true;
     if (grenades.length > 0) l1.threw = true;
     var t = timeNow - l1.startedAt;
+    if (t > 4.7 && !l1.saidStart) { l1.saidStart = true; say(player, "আয় দেখি কে জিতে!", { cd: 0, dur: 2.4 }); }
     if (t > 3.2 && !l1.moved) showL1Hint("move", l1Touch() ? "বাঁয়ের জয়স্টিক ঠেলে চলো" : "A আর D চেপে চলো");
     if (l1.spawned >= 1 && !l1.shot) showL1Hint("shoot", l1Touch() ? "ডানের জয়স্টিক শত্রুর দিকে ঠেললেই গুলি চলবে" : "মাউসে তাক করো, ক্লিক ধরে গুলি করো");
     if (kills >= 1 && !l1.shown.pickup) showL1Hint("pickup", "শত্রুর অস্ত্র মাটিতে পড়ে আছে, ওপর দিয়ে হাঁটলেই তুলতে পারবে");
@@ -1810,7 +1858,7 @@
     enemies = []; allies = []; allyRespawnAt = []; bullets = []; particles = []; pickups = []; grenades = []; floaters = [];
     botKills = 0; survivalTier = 0; ctf = { captures: 0, carrying: false };
     wave = startLevelNum || 1; score = 0; kills = 0; shotsFired = 0; shotsHit = 0; playerDeaths = 0; matchTime = 0; lastTimerSec = -1; updateTimer(true);
-    hurtFlash = 0; cam.shake = 0;
+    hurtFlash = 0; cam.shake = 0; speechBubbles = [];
     document.getElementById("killfeed").innerHTML = "";
     if (menuDemo) setTheme("jungle");
     if (menuDemo) {
@@ -1940,6 +1988,7 @@
     spawnParticles(spot.x, spot.y - 30, 14, "#bfe6ff", 130, 0.45, 3);
     if (e.weapon === "rocket") addFloater(spot.x, spot.y - 80, "মিসাইলধারী!", "#ff5d4d", true);
     else addFloater(spot.x, spot.y - 76, "!", "#ff5d4d", true);
+    if (wave === 1) say(e, "এইদিকে আয়!", { cd: 0, pitch: 0.8 });
   }
 
   function spawnPickupAt(pt, type, weaponKey) {
@@ -2024,10 +2073,101 @@
   function explosionSound(vol) { noiseBurst(0.55, vol, 420); tone(90, 0.45, "sine", vol * 0.9, 34); }
   function setMuted(m) {
     muted = m;
+    if (m) { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
     if (masterGain) masterGain.gain.value = m ? 0 : 0.5;
     document.getElementById("muteBtn").innerHTML = m
       ? '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>'
       : '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  }
+
+  /* ---------------- Level 1 funny sounds and Bangla voice lines ----------------
+     Cartoon synthesized effects plus speech bubbles (and Bangla
+     speechSynthesis when the device offers it). Level 1 only, modest
+     volume, cooldowns so lines never spam. The voice toggle lives in
+     settings (uiSettings.voiceOn) and the master mute silences both. */
+  function sfxBoing() { tone(180, 0.22, "sine", 0.14, 620); tone(360, 0.18, "triangle", 0.07, 940); }
+  function sfxPop() { tone(950, 0.09, "sine", 0.16, 240); noiseBurst(0.05, 0.1, 3200, "highpass"); }
+  function sfxSlideWhistle() { tone(1400, 0.55, "sine", 0.09, 320); }
+  function sfxBonk() { tone(220, 0.13, "triangle", 0.16, 110); tone(440, 0.08, "sine", 0.06, 220); }
+  function sfxDhol() {
+    if (!AC || muted) return;
+    [0, 0.16, 0.32, 0.48, 0.72, 0.88, 1.04].forEach(function (d, i) {
+      setTimeout(function () {
+        tone(i % 2 ? 196 : 147, 0.2, "sine", 0.2, 82);
+        noiseBurst(0.06, 0.07, 1500, "bandpass");
+      }, d * 1000);
+    });
+    setTimeout(function () { tone(784, 0.3, "triangle", 0.12); tone(1047, 0.42, "triangle", 0.1); }, 1250);
+  }
+  var speechBubbles = [], lastSpokenAt = -99;
+  function voiceEnabled() {
+    return !muted && !(typeof uiSettings !== "undefined" && uiSettings.voiceOn === false);
+  }
+  function speakBangla(text, pitch) {
+    if (!voiceEnabled()) return;
+    if (timeNow - lastSpokenAt < 1.5) return;
+    try {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+      if (speechSynthesis.speaking || speechSynthesis.pending) return;
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "bn-BD"; u.rate = 1.05; u.pitch = pitch || 1.05; u.volume = 0.9;
+      var vs = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+      for (var i = 0; i < vs.length; i++) {
+        if (vs[i].lang && vs[i].lang.toLowerCase().indexOf("bn") === 0) { u.voice = vs[i]; break; }
+      }
+      lastSpokenAt = timeNow;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  /* say(entityOrNull, text, opts): bubble above a character, or at a fixed
+     spot when entity is null (a fallen enemy is already removed). */
+  function say(ent, text, opts) {
+    opts = opts || {};
+    if (wave !== 1) return;
+    if (state !== "playing" && state !== "cleared") return;
+    var cd = opts.cd || 2.4;
+    if (ent && !opts.force && timeNow - (ent._voiceAt || -99) < cd) return;
+    if (ent) ent._voiceAt = timeNow;
+    speechBubbles = speechBubbles.filter(function (b) { return !ent || b.ent !== ent; });
+    speechBubbles.push({
+      ent: ent || null,
+      x: ent ? ent.x + 14 : opts.x, y: ent ? ent.y : opts.y,
+      text: text, until: timeNow + (opts.dur || 2.1),
+      enemy: !!(ent && !ent.isখেলোয়াড়) || !!opts.enemy
+    });
+    var pitch = opts.pitch || (ent && !ent.isখেলোয়াড় ? 0.8 : 1.08);
+    if (opts.speakDelay) setTimeout(function () { speakBangla(text, pitch); }, opts.speakDelay);
+    else speakBangla(text, pitch);
+  }
+  function drawSpeechBubbles() {
+    if (!speechBubbles.length) return;
+    speechBubbles = speechBubbles.filter(function (b) { return timeNow < b.until; });
+    speechBubbles.forEach(function (b) {
+      var bx = b.ent ? b.ent.x + 14 : b.x;
+      var by = (b.ent ? b.ent.y : b.y) - 34;
+      ctx.save();
+      ctx.font = "700 17px 'Hind Siliguri', sans-serif";
+      var tw = ctx.measureText(b.text).width;
+      var w = tw + 26, h = 34;
+      var x0 = clamp(bx - w / 2, cam.x + 8, cam.x + viewW / scale - w - 8);
+      var y0 = by - h;
+      var pop = clamp((b.until - timeNow) / 0.25, 0, 1);
+      ctx.globalAlpha = Math.min(1, pop + 0.25);
+      ctx.fillStyle = b.enemy ? "#fff1e8" : "#ffffff";
+      ctx.strokeStyle = b.enemy ? "#c2502e" : "#1d3a24";
+      ctx.lineWidth = 2.4;
+      rr(x0, y0, w, h, 12); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(bx - 7, y0 + h - 2); ctx.lineTo(bx + 7, y0 + h - 2); ctx.lineTo(bx, y0 + h + 11);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(bx - 7, y0 + h - 1); ctx.lineTo(bx, y0 + h + 11); ctx.lineTo(bx + 7, y0 + h - 1);
+      ctx.stroke();
+      ctx.fillStyle = "#14202b";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(b.text, x0 + w / 2, y0 + h / 2 + 1);
+      ctx.restore();
+    });
   }
 
   /* ---------------- Input ---------------- */
@@ -2039,6 +2179,12 @@
 
   addEventListener("keydown", function (e) {
     ensureAudio();
+    if (typeof intro !== "undefined" && intro.active) {
+      if (e.key === "Escape") endIntro();
+      else if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") introNext();
+      e.preventDefault();
+      return;
+    }
     var k = e.key.toLowerCase();
     keys[k] = true;
     if ([" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].indexOf(k) >= 0) e.preventDefault();
@@ -2166,7 +2312,7 @@
     if (state !== "playing" || !player || player.dead || !player.grounded) return;
     player.vy = -655; player.grounded = false; player.groundPlat = null;
     spawnParticles(player.x + 14, player.y + 58, 7, "#cfe6f5", 110, 0.32, 3, 300);
-    tone(420, 0.09, "sine", 0.1, 760);
+    if (wave === 1) sfxBoing(); else tone(420, 0.09, "sine", 0.1, 760);
   }
   function doMelee() {
     if (state !== "playing" || !player || player.dead || timeNow < meleeCd) return;
@@ -2357,6 +2503,7 @@
       e.hp -= left;
       hurtFlash = Math.min(0.75, hurtFlash + 0.32);
       lastHurtAt = timeNow;
+      if (left > 0 && e.hp > 0) say(e, "উফ! লাগলো তো!", { cd: 4.5, force: true });
       if (navigator.vibrate) navigator.vibrate(18);
       tone(180, 0.1, "sawtooth", 0.14, 90);
       if (e.hp <= 0) { e.hp = 0; killখেলোয়াড়(); }
@@ -2365,7 +2512,7 @@
       e.hitFlash = 0.09;
       if (fromখেলোয়াড়) {
         addFloater(e.x + 14 + rand(-8, 8), e.y - 8, String(Math.round(dmg)), headshot ? "#ffd94d" : "#ffffff", headshot);
-        tone(headshot ? 1500 : 1150, 0.04, "square", 0.07);
+        if (headshot && wave === 1) sfxPop(); else tone(headshot ? 1500 : 1150, 0.04, "square", 0.07);
       }
       spawnParticles(e.x + 14, e.y + 26, 5, "#ffd94d", 170, 0.3, 3.4, 500);
       if (wave === 1) spawnParticles(e.x + 14, e.y + 24, headshot ? 9 : 6, "#fff3c4", 240, 0.22, 2.6, 650);
@@ -2385,6 +2532,13 @@
   }
   function killEnemy(e, fromখেলোয়াড়, headshot, killerTeam) {
     e.dead = true;
+    if (wave === 1) {
+      sfxSlideWhistle();
+      say(null, "ওরে বাবা!", { x: e.x + 14, y: e.y, enemy: true, pitch: 0.75, dur: 1.9 });
+      if (fromখেলোয়াড়) setTimeout(function () {
+        if (wave === 1 && state === "playing" && player && !player.dead) say(player, "মারছি কিন্তু!", { cd: 3 });
+      }, 950);
+    }
     spawnParticles(e.x + 14, e.y + 30, 26, e.skin.suit, 300, 0.7, 6, 650);
     spawnParticles(e.x + 14, e.y + 30, 12, "#ffffff", 210, 0.45, 4, 400);
     tone(320, 0.16, "square", 0.12, 70);
@@ -2626,6 +2780,8 @@
     if (wantJet && player.grounded && player.fuel > 2 && !player._jetHeld) player.vy = -565;
     player._jetHeld = !!wantJet;
     applyGravity(player, dt, !!wantJet);
+    if (wave === 1 && player.thrusting && !player._wasThrusting) say(player, "উড়াল দিলাম!", { cd: 7 });
+    player._wasThrusting = !!player.thrusting;
     moveEntity(player, dt);
 
     // aim
@@ -2762,6 +2918,7 @@
       g.fuse -= dt;
       g.vy += GRAV * 0.92 * dt;
       g.x += g.vx * dt; g.y += g.vy * dt;
+      var impactVy = g.vy;
       var p = pointInPlat(g.x, g.y + 6);
       if (p && g.vy > 0) { g.y = p.y - 6; g.vy *= -0.42; g.vx *= 0.72; if (Math.abs(g.vy) < 60) g.vy = 0; }
       platforms.forEach(function (pl) {
@@ -2770,6 +2927,9 @@
         }
       });
       if (g.y > 1054) { g.y = 1054; g.vy *= -0.42; g.vx *= 0.72; }
+      if (wave === 1 && impactVy > 170 && g.vy < 0 && timeNow - (g._bonkAt || -99) > 0.35) {
+        g._bonkAt = timeNow; sfxBonk();
+      }
       g.x = clamp(g.x, 12, WORLD_W - 12);
       if (g.fuse <= 0) explode(g.x, g.y, 126, 68, g.fromখেলোয়াড়, "blue", player);
       else next.push(g);
@@ -2878,6 +3038,7 @@
         }
         if (collected) {
           addFloater(player.x + 14, player.y - 18, collectText, "#8bf25e", true);
+          say(player, "বাহ! কাজে লাগবে", { cd: 5 });
           spawnParticles(pk.x, pk.y, 14, "#8bf25e", 160, 0.45, 3.6);
           tone(660, 0.09, "sine", 0.16); setTimeout(function () { tone(990, 0.12, "sine", 0.16); }, 80);
           updateHUD(true);
@@ -2887,6 +3048,331 @@
     });
     pickups = next;
   }
+
+
+  /* ---------------- Level 1 opening incident intro ----------------
+     Five short story panels from STORY.md before the first fight:
+     football on the village field, motorcycles arrive, the ball is
+     punctured, the evening meeting, Rofik stands up. Shown once per
+     session, tap to advance, skip always visible, auto advances so the
+     whole thing stays under about twenty seconds. */
+  var introSeenSession = false;
+  try { introSeenSession = sessionStorage.getItem("miniStrikeIntroSeen") === "1"; } catch (e) {}
+  var intro = { active: false, idx: 0, timer: null, raf: 0, startedAt: 0, done: null };
+  var INTRO_PANELS = [
+    { title: "চরপাড়া গ্রাম · হাটের দিন বিকেল",
+      text: "মাঠে ফুটবল খেলা চলছিল। রফিক গোল দিতেই সবাই হইহই!" },
+    { title: "হঠাৎ ধুলো উড়িয়ে",
+      text: "তিনটা মোটরসাইকেল ঢুকলো মাঠে। দখল বাহিনী বললো, এই মাঠ এখন থেকে তাদের, খেলা বন্ধ!" },
+    { title: "পুরো মাঠ চুপ",
+      text: "ছোট্ট মিলন প্রতিবাদ করতেই তার বলটা কেড়ে ফুটো করে দিলো।" },
+    { title: "সন্ধ্যায় চেয়ারম্যান সাহেবের উঠানে বৈঠক",
+      text: "খবর এলো, তারা নদীর ঘাটে নৌকা আটকেছে, হাটে তোলা তুলছে। সাহায্য আসতে দেরি।" },
+    { title: "সেই রাতেই গড়ে উঠলো বাংলা মিলিশিয়া",
+      text: "রফিক উঠে দাঁড়ালো, “নিজের মাঠ, নিজের ঘাট, নিজের হাট। আমরা কি চেয়ে চেয়ে দেখবো?”" }
+  ];
+  function introFigure(g, x, y, s, lungi, vest, gamcha, pose) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.strokeStyle = "#1d2b1d"; g.lineWidth = 2.4; g.lineCap = "round";
+    /* legs and sandals */
+    g.strokeStyle = "#c98a5e"; g.lineWidth = 6;
+    var step = pose === "kick" ? 14 : pose === "sit" ? 10 : 6;
+    g.beginPath(); g.moveTo(0, -26); g.lineTo(step, pose === "sit" ? -4 : 0); g.stroke();
+    g.beginPath(); g.moveTo(0, -26); g.lineTo(-step, pose === "sit" ? -4 : 0); g.stroke();
+    g.fillStyle = "#7a4a22";
+    g.fillRect(step - 3, -3, 13, 3.4); g.fillRect(-step - 3, -3, 13, 3.4);
+    /* lungi */
+    g.fillStyle = lungi; g.strokeStyle = "#1d2b1d"; g.lineWidth = 2.2;
+    g.beginPath();
+    g.moveTo(-11, -48); g.lineTo(11, -48); g.lineTo(13, -20); g.lineTo(-13, -20); g.closePath();
+    g.fill(); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,.4)"; g.lineWidth = 1.6;
+    [-6, 0, 6].forEach(function (lx) { g.beginPath(); g.moveTo(lx, -48); g.lineTo(lx + 1, -21); g.stroke(); });
+    g.beginPath(); g.moveTo(-12.4, -27); g.lineTo(12.4, -27); g.stroke();
+    /* vest and arms */
+    g.fillStyle = vest; g.strokeStyle = "#1d2b1d"; g.lineWidth = 2.2;
+    rr2(g, -10, -72, 20, 26, 6); g.fill(); g.stroke();
+    g.strokeStyle = "#c98a5e"; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(-9, -68);
+    g.lineTo(pose === "fist" ? -20 : -18, pose === "cheer" ? -88 : -50); g.stroke();
+    g.beginPath(); g.moveTo(9, -68);
+    g.lineTo(pose === "fist" || pose === "cheer" ? 20 : 18, pose === "fist" || pose === "cheer" ? -92 : -50); g.stroke();
+    if (pose === "fist") { g.fillStyle = "#c98a5e"; g.beginPath(); g.arc(20, -94, 5.4, 0, 7); g.fill(); }
+    /* head, face, gamcha */
+    g.fillStyle = "#e8b08a"; g.strokeStyle = "#1d2b1d"; g.lineWidth = 2.2;
+    g.beginPath(); g.arc(0, -82, 11.5, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = "#20262c";
+    g.beginPath(); g.arc(-4, -83, 1.7, 0, 7); g.arc(4.5, -83, 1.7, 0, 7); g.fill();
+    g.strokeStyle = "#20262c"; g.lineWidth = 1.8;
+    g.beginPath();
+    if (pose === "sad") g.arc(0, -72, 4.4, Math.PI * 1.15, Math.PI * 1.85);
+    else g.arc(0, -78, 4.6, Math.PI * 0.15, Math.PI * 0.85);
+    g.stroke();
+    g.fillStyle = gamcha; g.strokeStyle = "#1d2b1d"; g.lineWidth = 2;
+    g.beginPath(); g.arc(0, -86, 12, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(-11, -86); g.lineTo(-17, -68); g.lineTo(-9, -66); g.lineTo(-7, -84); g.closePath(); g.fill(); g.stroke();
+    g.restore();
+  }
+  function rr2(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
+    g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r);
+    g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r);
+    g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r); g.closePath();
+  }
+  function introTree(g, x, y, s, color) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.strokeStyle = "#5a4632"; g.lineWidth = 7; g.lineCap = "round";
+    g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(4, -46, 2, -84); g.stroke();
+    g.strokeStyle = color; g.lineWidth = 6;
+    for (var i = 0; i < 6; i++) {
+      var a = -Math.PI * (0.08 + i * 0.17);
+      g.beginPath(); g.moveTo(2, -84);
+      g.quadraticCurveTo(2 + Math.cos(a) * 34, -84 + Math.sin(a) * 30 - 12, 2 + Math.cos(a) * 56, -84 + Math.sin(a) * 44 + 16);
+      g.stroke();
+    }
+    g.restore();
+  }
+  function introHouse(g, x, y, s, wall, roof) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.fillStyle = wall; g.strokeStyle = "#1d2b1d"; g.lineWidth = 2.4;
+    g.fillRect(-70, -78, 140, 78); g.strokeRect(-70, -78, 140, 78);
+    g.fillStyle = roof;
+    g.beginPath(); g.moveTo(-86, -76); g.lineTo(0, -128); g.lineTo(86, -76); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#4a3220"; g.fillRect(-16, -52, 32, 52);
+    g.fillStyle = "#ffe9a8"; g.fillRect(-56, -62, 26, 26); g.fillRect(30, -62, 26, 26);
+    g.strokeRect(-56, -62, 26, 26); g.strokeRect(30, -62, 26, 26);
+    g.restore();
+  }
+  function introBike(g, x, y, s, color) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.strokeStyle = "#141c22"; g.lineWidth = 5; g.lineCap = "round";
+    g.beginPath(); g.arc(-30, 0, 15, 0, 7); g.stroke();
+    g.beginPath(); g.arc(34, 0, 15, 0, 7); g.stroke();
+    g.strokeStyle = color; g.lineWidth = 7;
+    g.beginPath(); g.moveTo(-30, 0); g.lineTo(-4, -26); g.lineTo(26, -24); g.lineTo(34, 0); g.stroke();
+    g.beginPath(); g.moveTo(-4, -26); g.lineTo(2, 0); g.stroke();
+    g.fillStyle = "#141c22"; g.fillRect(-22, -34, 30, 7);
+    g.strokeStyle = "#141c22"; g.lineWidth = 4.4;
+    g.beginPath(); g.moveTo(26, -24); g.lineTo(34, -42); g.lineTo(44, -40); g.stroke();
+    /* rider in dark clothes, no lungi: the outsiders */
+    g.strokeStyle = "#2c343c"; g.lineWidth = 8;
+    g.beginPath(); g.moveTo(-6, -32); g.lineTo(6, -58); g.stroke();
+    g.beginPath(); g.moveTo(-6, -32); g.lineTo(10, -12); g.stroke();
+    g.lineWidth = 6.4;
+    g.beginPath(); g.moveTo(4, -54); g.lineTo(36, -40); g.stroke();
+    g.fillStyle = "#c98a5e"; g.strokeStyle = "#141c22"; g.lineWidth = 2.2;
+    g.beginPath(); g.arc(10, -68, 10.5, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = "#141c22";
+    g.beginPath(); g.arc(10, -71, 11, Math.PI, 0); g.closePath(); g.fill();
+    g.fillRect(8, -64, 15, 4.6); /* sunglasses */
+    g.restore();
+  }
+  function introBall(g, x, y, r, flat) {
+    g.save(); g.translate(x, y); g.scale(1, flat ? 0.42 : 1);
+    g.fillStyle = "#ffffff"; g.strokeStyle = "#1d2b1d"; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = "#20262c";
+    g.beginPath(); g.arc(0, 0, r * 0.34, 0, 7); g.fill();
+    for (var i = 0; i < 5; i++) {
+      var a = i * Math.PI * 2 / 5 - Math.PI / 2;
+      g.beginPath(); g.arc(Math.cos(a) * r * 0.78, Math.sin(a) * r * 0.78, r * 0.2, 0, 7); g.fill();
+    }
+    g.restore();
+    if (flat) {
+      g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 2.4; g.lineCap = "round";
+      g.beginPath(); g.moveTo(x + r * 0.4, y - r * 0.5); g.quadraticCurveTo(x + r * 0.9, y - r * 1.3, x + r * 0.5, y - r * 1.9); g.stroke();
+    }
+  }
+  function drawIntroPanel() {
+    var cvEl = document.getElementById("introCanvas");
+    var box = document.getElementById("introOverlay");
+    var W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cvEl.width !== Math.round(W * dpr) || cvEl.height !== Math.round(H * dpr)) {
+      cvEl.width = Math.round(W * dpr); cvEl.height = Math.round(H * dpr);
+    }
+    var g = cvEl.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var idx = intro.idx;
+    var prog = clamp((performance.now() - intro.startedAt) / 3600, 0, 1);
+    var ease = 1 - Math.pow(1 - Math.min(1, prog * 1.6), 3);
+    var groundY = H * 0.74;
+    var u = Math.min(W, H * 1.9) / 1000; /* scene unit */
+    /* sky */
+    var sky = g.createLinearGradient(0, 0, 0, H);
+    if (idx <= 2) { sky.addColorStop(0, "#7ec8ee"); sky.addColorStop(0.62, "#cdeefb"); sky.addColorStop(1, "#eaf7e2"); }
+    else { sky.addColorStop(0, "#1d2c52"); sky.addColorStop(0.6, "#4a3a63"); sky.addColorStop(1, "#8a5a44"); }
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    if (idx <= 2) {
+      g.fillStyle = "rgba(255,240,190,.95)";
+      g.beginPath(); g.arc(W * 0.88, H * 0.15, 34 * u + 12, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,255,255,.9)";
+      [[0.16, 0.14, 1], [0.55, 0.1, 0.7]].forEach(function (c) {
+        var cx = W * c[0] + Math.sin(performance.now() / 2400 + c[0] * 9) * 8, cy = H * c[1], s = c[2] * (u + 0.35);
+        g.beginPath();
+        g.ellipse(cx, cy, 52 * s, 17 * s, 0, 0, 7);
+        g.ellipse(cx - 34 * s, cy + 5 * s, 34 * s, 13 * s, 0, 0, 7);
+        g.ellipse(cx + 36 * s, cy + 5 * s, 36 * s, 14 * s, 0, 0, 7);
+        g.fill();
+      });
+    } else {
+      g.fillStyle = "#f6ecd2";
+      g.beginPath(); g.arc(W * 0.87, H * 0.16, 24 * u + 9, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,255,255,.85)";
+      for (var st = 0; st < 42; st++) {
+        g.fillRect(seeded(st * 3 + 1) * W, seeded(st * 7 + 2) * H * 0.42, 2.2, 2.2);
+      }
+    }
+    /* distant hills and trees */
+    g.fillStyle = idx <= 2 ? "rgba(94,160,96,.55)" : "rgba(24,44,54,.8)";
+    g.beginPath(); g.moveTo(0, groundY);
+    for (var hx = 0; hx <= W; hx += 40) g.lineTo(hx, groundY - 46 * u - Math.sin(hx * 0.006 + 2) * 30 * u);
+    g.lineTo(W, groundY); g.closePath(); g.fill();
+    introTree(g, W * 0.06, groundY, u * 1.15, idx <= 2 ? "#2e7d32" : "#16382a");
+    introTree(g, W * 0.95, groundY, u * 1.3, idx <= 2 ? "#2e7d32" : "#16382a");
+    introTree(g, W * 0.78, groundY, u * 0.85, idx <= 2 ? "#43a047" : "#1d4634");
+    /* ground: field by day, courtyard by evening */
+    var gr = g.createLinearGradient(0, groundY, 0, H);
+    if (idx <= 2) { gr.addColorStop(0, "#69b84e"); gr.addColorStop(1, "#3f7d3a"); }
+    else { gr.addColorStop(0, "#6b5844"); gr.addColorStop(1, "#463829"); }
+    g.fillStyle = gr; g.fillRect(0, groundY, W, H - groundY);
+    if (idx <= 2) {
+      g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 4;
+      g.beginPath(); g.ellipse(W * 0.5, groundY + (H - groundY) * 0.52, W * 0.17, (H - groundY) * 0.34, 0, 0, 7); g.stroke();
+      g.beginPath(); g.moveTo(W * 0.5, groundY + 6); g.lineTo(W * 0.5, H - 8); g.stroke();
+    }
+    var fs = u * 1.55 + 0.35; /* figure scale */
+    if (idx === 0) {
+      /* goal post and the goal moment */
+      g.strokeStyle = "#ffffff"; g.lineWidth = 6; g.lineCap = "round";
+      var gx = W * 0.8, gy = groundY + (H - groundY) * 0.3;
+      g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx, gy - 120 * fs); g.lineTo(gx + 110 * fs, gy - 120 * fs); g.lineTo(gx + 110 * fs, gy); g.stroke();
+      g.strokeStyle = "rgba(255,255,255,.4)"; g.lineWidth = 1.6;
+      for (var nx = 0; nx <= 4; nx++) { g.beginPath(); g.moveTo(gx + nx * 27.5 * fs, gy - 120 * fs); g.lineTo(gx + nx * 27.5 * fs, gy); g.stroke(); }
+      introFigure(g, W * 0.42, groundY + (H - groundY) * 0.42, fs, "#2e7d32", "#ffffff", "#e23b2e", "kick");
+      introFigure(g, W * 0.28, groundY + (H - groundY) * 0.5, fs * 0.92, "#2e6f9e", "#ffd94d", "#2e7d32", "cheer");
+      introFigure(g, W * 0.58, groundY + (H - groundY) * 0.52, fs * 0.95, "#7a4a9e", "#ffffff", "#ff9d2e", "cheer");
+      introFigure(g, W * 0.17, groundY + (H - groundY) * 0.4, fs * 0.8, "#c2502e", "#ffffff", "#2e6f9e", "cheer");
+      var bx = W * 0.42 + ease * W * 0.36, by = groundY + (H - groundY) * 0.42 - 26 * fs - Math.sin(ease * Math.PI) * 90 * fs;
+      introBall(g, bx, by, 21 * fs, false);
+      g.fillStyle = "#ff9d2e"; g.font = "700 " + Math.round(30 * fs + 10) + "px 'Hind Siliguri', sans-serif";
+      g.textAlign = "center";
+      g.fillText("গোওওল!", W * 0.5, H * 0.24 + Math.sin(performance.now() / 300) * 4);
+    } else if (idx === 1) {
+      introFigure(g, W * 0.3, groundY + (H - groundY) * 0.46, fs, "#2e7d32", "#ffffff", "#e23b2e", "sad");
+      introFigure(g, W * 0.2, groundY + (H - groundY) * 0.54, fs * 0.9, "#2e6f9e", "#ffd94d", "#2e7d32", "sad");
+      introFigure(g, W * 0.42, groundY + (H - groundY) * 0.56, fs * 0.8, "#c2502e", "#ffffff", "#2e6f9e", "sad");
+      introBall(g, W * 0.36, groundY + (H - groundY) * 0.6, 19 * fs, false);
+      /* dust and three motorcycles rolling in from the right */
+      for (var bi = 0; bi < 3; bi++) {
+        var bxp = W * (1.08 - ease * 0.47) + bi * W * 0.115;
+        var byp = groundY + (H - groundY) * (0.42 + bi * 0.14);
+        g.fillStyle = "rgba(201,177,138,.5)";
+        for (var du = 0; du < 5; du++) {
+          g.beginPath();
+          g.ellipse(bxp + 60 * fs + du * 26 * fs, byp - du * 5 * fs, (16 + du * 7) * fs, (8 + du * 3.4) * fs, 0, 0, 7);
+          g.fill();
+        }
+        introBike(g, bxp, byp, fs * (1 - bi * 0.08), ["#c22e2e", "#2c343c", "#7a3a9e"][bi]);
+      }
+    } else if (idx === 2) {
+      /* little Milon, the punctured ball, one outsider standing over it */
+      introFigure(g, W * 0.4, groundY + (H - groundY) * 0.5, fs * 0.78, "#c2502e", "#ffffff", "#2e6f9e", "sad");
+      introFigure(g, W * 0.24, groundY + (H - groundY) * 0.44, fs, "#2e7d32", "#ffffff", "#e23b2e", "sad");
+      introFigure(g, W * 0.14, groundY + (H - groundY) * 0.54, fs * 0.92, "#2e6f9e", "#ffd94d", "#2e7d32", "sad");
+      introBike(g, W * 0.78, groundY + (H - groundY) * 0.46, fs, "#c22e2e");
+      introBall(g, W * 0.52, groundY + (H - groundY) * 0.4, 24 * fs, prog > 0.22);
+      if (prog > 0.22 && prog < 0.75) {
+        g.fillStyle = "#ffffff"; g.font = "700 " + Math.round(22 * fs + 8) + "px 'Hind Siliguri', sans-serif";
+        g.textAlign = "center";
+        g.fillText("ফুসসস...", W * 0.58, groundY + (H - groundY) * 0.12);
+      }
+    } else {
+      /* evening meeting at the chairman's courtyard */
+      introHouse(g, W * 0.2, groundY + (H - groundY) * 0.34, fs * 1.15, "#8a6a4a", "#5a4632");
+      /* hanging lamp glow */
+      var lampX = W * 0.52, lampY = H * 0.3;
+      var glow = g.createRadialGradient(lampX, lampY, 4, lampX, lampY, 190 * fs);
+      glow.addColorStop(0, "rgba(255,214,120,.75)"); glow.addColorStop(1, "rgba(255,214,120,0)");
+      g.fillStyle = glow; g.fillRect(lampX - 200 * fs, lampY - 200 * fs, 400 * fs, 400 * fs);
+      g.strokeStyle = "#2c2118"; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(lampX, 0); g.lineTo(lampX, lampY - 16 * fs); g.stroke();
+      g.fillStyle = "#ffd94d"; g.strokeStyle = "#1d2b1d"; g.lineWidth = 2.2;
+      rr2(g, lampX - 11 * fs, lampY - 16 * fs, 22 * fs, 30 * fs, 6 * fs); g.fill(); g.stroke();
+      var sitY = groundY + (H - groundY) * 0.52;
+      introFigure(g, W * 0.36, sitY, fs * 0.94, "#f2ead8", "#c2502e", "#ffffff", "sit");
+      introFigure(g, W * 0.66, sitY, fs * 0.92, "#2e6f9e", "#ffd94d", "#2e7d32", "sit");
+      introFigure(g, W * 0.78, sitY + 6, fs * 0.9, "#8a5a2e", "#ffffff", "#e23b2e", "sit");
+      introFigure(g, W * 0.27, sitY + 8, fs * 0.78, "#c2502e", "#ffffff", "#2e6f9e", "sit");
+      if (idx === 3) {
+        introFigure(g, W * 0.52, sitY, fs, "#2e7d32", "#ffffff", "#e23b2e", "sit");
+      } else {
+        var rise = clamp(ease * 1.4, 0, 1);
+        introFigure(g, W * 0.52, sitY - rise * 14 * fs, fs * (1 + rise * 0.06), "#2e7d32", "#ffffff", "#e23b2e", rise > 0.45 ? "fist" : "sit");
+        if (rise > 0.45) {
+          g.fillStyle = "#ffb03a";
+          g.font = "700 " + Math.round(26 * fs + 9) + "px 'Hind Siliguri', sans-serif";
+          g.textAlign = "center";
+          g.fillText("জয় বাংলা মিলিশিয়া!", W * 0.52, H * 0.2);
+        }
+      }
+    }
+  }
+  function introRenderLoop() {
+    if (!intro.active) return;
+    drawIntroPanel();
+    intro.raf = requestAnimationFrame(introRenderLoop);
+  }
+  function showIntroPanel() {
+    var panel = INTRO_PANELS[intro.idx];
+    document.getElementById("introCaption").innerHTML =
+      '<span class="introTitle">' + panel.title + "</span>" + panel.text;
+    var dots = document.getElementById("introDots");
+    dots.innerHTML = INTRO_PANELS.map(function (_, i) {
+      return '<i class="' + (i === intro.idx ? "on" : "") + '"></i>';
+    }).join("");
+    intro.startedAt = performance.now();
+    clearTimeout(intro.timer);
+    intro.timer = setTimeout(introNext, 3600);
+  }
+  function introNext() {
+    if (!intro.active) return;
+    if (intro.idx >= INTRO_PANELS.length - 1) { endIntro(); return; }
+    intro.idx++;
+    tone(660, 0.07, "sine", 0.08, 880);
+    showIntroPanel();
+  }
+  function endIntro() {
+    if (!intro.active) return;
+    intro.active = false;
+    clearTimeout(intro.timer);
+    cancelAnimationFrame(intro.raf);
+    document.getElementById("introOverlay").classList.remove("open");
+    introSeenSession = true;
+    try { sessionStorage.setItem("miniStrikeIntroSeen", "1"); } catch (e) {}
+    var done = intro.done; intro.done = null;
+    if (state === "intro") state = "menu";
+    if (done) done();
+  }
+  function showIntro(done) {
+    intro.active = true; intro.idx = 0; intro.done = done || null;
+    state = "intro"; setBodyState();
+    document.getElementById("menuOverlay").classList.remove("open");
+    document.getElementById("homeপ্যানেল").classList.remove("open");
+    document.getElementById("levelsপ্যানেল").classList.remove("open");
+    document.getElementById("introOverlay").classList.add("open");
+    showIntroPanel();
+    introRenderLoop();
+  }
+  document.getElementById("introOverlay").addEventListener("pointerdown", function (e) {
+    e.preventDefault(); ensureAudio(); introNext();
+  });
+  document.getElementById("introSkip").addEventListener("pointerdown", function (e) {
+    e.preventDefault(); e.stopPropagation(); ensureAudio(); endIntro();
+  });
+  document.getElementById("introSkip").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
 
   /* ---------------- Game flow ---------------- */
   var bannerTimer = null;
@@ -2907,8 +3393,12 @@
      landscape game when the phone is turned, with nothing to go wrong. */
   var hintTimer = null;
   function startGame(levelNum) {
-    if (state === "playing") return;
+    if (state === "playing" || intro.active) return;
     ensureAudio();
+    if ((levelNum || 1) === 1 && !introSeenSession) {
+      showIntro(function () { startGame(1); });
+      return;
+    }
     document.body.classList.remove("hintOff");
     clearTimeout(hintTimer);
     hintTimer = setTimeout(function () { document.body.classList.add("hintOff"); }, 9000);
@@ -2957,6 +3447,7 @@
     if (wave <= লেভেলS.length) completedLevels[wave] = Math.max(completedLevels[wave] || 0, stars);
     bullets = []; grenades = [];
     state = "cleared";
+    if (wave === 1) { sfxDhol(); say(player, "জয় বাংলা মিলিশিয়া!", { cd: 0, dur: 3.4, force: true, speakDelay: 1300 }); }
     setBodyState();
     if (jetGain) jetGain.gain.value = 0;
     tone(659, 0.14, "square", 0.13);
@@ -3057,6 +3548,7 @@
     document.getElementById("pauseOverlay").classList.remove("open");
   }
   function goMenu() {
+    if (intro.active) { intro.done = null; endIntro(); }
     state = "menu"; setBodyState();
     l1 = null; hideL1UI();
     clearTimeout(hintTimer);
@@ -3223,6 +3715,8 @@
         '<b>মোবাইলে</b> ফোন ল্যান্ডস্কেপে ঘুরিয়ে বাঁয়ের জয়স্টিকে চলা ও ওড়া, ডানের জয়স্টিকে তাক আর গুলি।</p>' +
         '<div class="shopRow"><div class="grow"><div class="itemName">শব্দ</div><div class="itemSub">' + (muted ? "এখন বন্ধ আছে" : "এখন চালু আছে") + '</div></div>' +
         '<button class="buyBtn" data-act="toggleSound">' + (muted ? "চালু করো" : "বন্ধ করো") + '</button></div>' +
+        '<div class="shopRow"><div class="grow"><div class="itemName">মজার বাংলা কথা</div><div class="itemSub">' + (uiSettings.voiceOn === false ? "এখন বন্ধ আছে" : "এখন চালু আছে") + '</div></div>' +
+        '<button class="buyBtn" data-act="toggleVoice">' + (uiSettings.voiceOn === false ? "চালু করো" : "বন্ধ করো") + '</button></div>' +
         '<div class="shopRow"><div class="grow"><div class="itemName">জয়স্টিকের আকার</div><div class="itemSub">ছোট থেকে বড়</div></div>' +
         '<input class="settingRange" type="range" min="80" max="130" value="' + Math.round(uiSettings.stickScale*100) + '" data-setting="stickScale"></div>' +
         '<div class="shopRow"><div class="grow"><div class="itemName">বোতামের স্বচ্ছতা</div><div class="itemSub">খেলার দৃশ্য কতটা দেখা যাবে</div></div>' +
@@ -3315,6 +3809,11 @@
     } else if (act === "toggleSound") {
       ensureAudio();
       setMuted(!muted);
+      refreshপ্যানেল();
+    } else if (act === "toggleVoice") {
+      uiSettings.voiceOn = uiSettings.voiceOn === false ? true : false;
+      if (!uiSettings.voiceOn) { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+      if (typeof saveAll === "function") saveAll();
       refreshপ্যানেল();
     } else if (act === "resetProfile") {
       profile = {
@@ -4757,6 +5256,7 @@
     enemies.forEach(drawSoldier);
     allies.forEach(drawSoldier);
     if (player && !player.dead && state !== "menu") drawSoldier(player);
+    drawSpeechBubbles();
 
     // bullets
     bullets.forEach(function (b) {
@@ -4995,7 +5495,7 @@
   cam.y = clamp(700 - viewH / scale / 2, -40, WORLD_H);
   
   /* ---------------- Phase 1: save, touch settings, minimap, splash ---------------- */
-  var uiSettings = { stickScale: 1, touchOpacity: .92, touchLift: 0 };
+  var uiSettings = { stickScale: 1, touchOpacity: .92, touchLift: 0, voiceOn: true };
   function saveAll() {
     try {
       localStorage.setItem("miniStrikeSaveV1", JSON.stringify({

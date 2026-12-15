@@ -1,7 +1,7 @@
 // Mini Strike service worker: offline cache for the whole game.
 // Game update korte chaile niche CACHE_VERSION er number baray dao,
 // tahole player ra notun version pabe.
-const CACHE_VERSION = "v6";
+const CACHE_VERSION = "v7";
 const CACHE_NAME = "mini-strike-" + CACHE_VERSION;
 
 const CORE_ASSETS = [

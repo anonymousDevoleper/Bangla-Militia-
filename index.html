@@ -2092,7 +2092,7 @@
     function handle(e) {
       var c = centre(), pt = toLocal(e.clientX, e.clientY);
       var dx = pt.x - c.x, dy = pt.y - c.y;
-      var d = Math.hypot(dx, dy), max = 46;
+      var d = Math.hypot(dx, dy), max = 38;
       var cl = Math.min(d, max);
       var ux = d > 0 ? dx / d : 0, uy = d > 0 ? dy / d : 0;
       stick.x = ux * cl / max; stick.y = uy * cl / max;
@@ -2100,7 +2100,9 @@
       knob.style.transform = "translate(calc(-50% + " + (ux * cl) + "px), calc(-50% + " + (uy * cl) + "px))";
     }
     zone.addEventListener("pointerdown", function (e) {
-      if (pid !== null) return;
+      /* Newest thumb always wins: if an earlier pointerup was lost
+         (browser gesture, thumb sliding off, pause mid-touch) the old
+         pid would otherwise lock this stick dead for the whole session. */
       ensureAudio(); document.body.classList.add("touch");
       document.body.classList.add("hintOff");
       pid = e.pointerId; stick.active = true;
@@ -2117,6 +2119,10 @@
     }
     zone.addEventListener("pointerup", end);
     zone.addEventListener("pointercancel", end);
+    /* Release can land outside the zone when capture fails; catch it
+       on the window too so the stick never stays stuck active. */
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
   }
   bindStick("zoneL", "stickL", stickL);
   bindStick("zoneR", "stickR", stickR);
@@ -2145,6 +2151,8 @@
     }
     el.addEventListener("pointerup", end);
     el.addEventListener("pointercancel", end);
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
   }
   bindTap("tGrenade", throwGrenade);
   bindTap("grenadeBtn", throwGrenade);
@@ -2616,7 +2624,7 @@
 
     // aim
     var sx = player.x + 14, sy = player.y + 24;
-    if (stickR.active && stickR.mag > 0.2) {
+    if (stickR.active && stickR.mag > 0.1) {
       var ang = Math.atan2(stickR.y, stickR.x);
       // soft aim assist: bend toward the nearest enemy inside a cone
       var bestDiff = 0.3, bestAng = null;
@@ -2638,8 +2646,8 @@
 
     // Fire latches with a firm push and keeps firing until the thumb eases off.
     if (stickR.active) {
-      if (stickR.mag > 0.45) fireLatch = true;
-      else if (stickR.mag < 0.3) fireLatch = false;
+      if (stickR.mag > 0.32) fireLatch = true;
+      else if (stickR.mag < 0.2) fireLatch = false;
     } else fireLatch = false;
     var trigger = mouse.down || fireLatch;
     var w = WEAPONS[player.weapon];

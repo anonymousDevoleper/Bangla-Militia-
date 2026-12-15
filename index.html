@@ -159,13 +159,13 @@
     position: absolute; top: calc(10px + var(--pad-t)); right: calc(10px + var(--pad-r));
     display: flex; flex-direction: row; align-items: flex-start; gap: 10px;
   }
-  #weaponPanel {
+  #weaponপ্যানেল {
     pointer-events: auto; touch-action: manipulation; cursor: pointer;
     padding: 7px 20px 8px 26px; text-align: right; position: relative;
     clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
     border-radius: 0 12px 12px 0;
   }
-  #weaponPanel:active { filter: brightness(1.18); }
+  #weaponপ্যানেল:active { filter: brightness(1.18); }
   #gunSvg { width: 132px; height: 40px; display: block; margin-left: auto; }
   #weaponName {
     font-family: Rajdhani, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .14em;
@@ -297,7 +297,7 @@
     #gunSvg { width: 104px; height: 32px; }
     #ammoVal { font-size: 22px; }
     #ammoVal small { font-size: 16px; }
-    #weaponPanel { padding: 5px 16px 6px 22px; }
+    #weaponপ্যানেল { padding: 5px 16px 6px 22px; }
     #grenadeBtn { width: 58px; height: 58px; }
     #grenadeBtn svg { width: 32px; height: 32px; }
     #banner { top: 42%; }
@@ -455,7 +455,7 @@
   }
 
   /* Home panels and toast */
-  #homePanel, #levelsPanel { z-index: 20; background: rgba(5,13,21,.62); backdrop-filter: blur(3px); }
+  #homeপ্যানেল, #levelsপ্যানেল { z-index: 20; background: rgba(5,13,21,.62); backdrop-filter: blur(3px); }
   .panelCard {
     width: min(660px, 94%); max-height: 94%; overflow-y: auto; scrollbar-width: none;
     background: linear-gradient(180deg, rgba(24,44,64,.97), rgba(14,28,42,.97));
@@ -726,7 +726,7 @@
   .teamPill span { transform: none; }
   #bluePill { background: #2b6fc4; }
   #redPill { background: #c93a2c; }
-  #weaponPanel { clip-path: none; border-radius: var(--radius); padding: 7px 16px 9px; }
+  #weaponপ্যানেল { clip-path: none; border-radius: var(--radius); padding: 7px 16px 9px; }
   #gunSvg { width: 116px; height: 36px; }
   #reloadWrap { left: 16px; right: 16px; }
   .feedItem { background: var(--panel-soft); border: 1px solid var(--line); border-radius: 9px; }
@@ -789,7 +789,7 @@
   }
   #playBtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c98a00, var(--shadow); }
   #playSub { font-size: 14px; color: #7a5600; }
-  /* Panels and popups */
+  /* প্যানেলs and popups */
   .panelCard { background: rgba(15, 30, 45, .97); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 22px 54px rgba(0,0,0,.5); }
   .panelHead h2 { font-size: 27px; }
   .panelClose { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); }
@@ -855,6 +855,46 @@
     #vitals { width: 190px; }
     #grenadeBtn { width: 54px; height: 54px; }
   }
+
+  /* ---------- Phase 1 UI polish ---------- */
+  :root{--navy:#0b1622;--orange:#ff7a1a;--orange2:#ffa53a;--green:#43d95f;--shield:#35b6ff;--radius:14px}
+  #splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#17314a,#0b1622 68%);transition:opacity .45s,visibility .45s}
+  #splash.done{opacity:0;visibility:hidden;pointer-events:none}
+  .splashCard{text-align:center;width:min(420px,86vw);padding:28px 24px;background:rgba(13,27,40,.82);border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .splashLogo{font-family:Rajdhani,"Hind Siliguri",sans-serif;font-weight:700;font-size:clamp(42px,9vw,64px);line-height:1;color:#fff}
+  .splashLogo span{color:var(--orange)}
+  .splashSub{color:#b9d2e4;font-weight:600;margin:6px 0 22px}
+  .splashBar{height:14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+  .splashBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:999px;transition:width .3s ease}
+  .splashStep{margin-top:10px;color:#d7e9f4;font-size:14px;font-weight:600}
+  .overlay{transition:opacity .25s ease}
+  .overlay .panelCard,.overlay .centerCard{transition:transform .25s ease,opacity .25s ease}
+  #playBtn{background:linear-gradient(180deg,var(--orange2),var(--orange));color:#fff;box-shadow:0 5px 0 #b34d00,var(--shadow)}
+  #playBtn:active{box-shadow:0 2px 0 #b34d00,var(--shadow)}
+  #playSub{color:#ffe2c4}
+  .bigBtn{background:linear-gradient(180deg,var(--orange2),var(--orange));color:#fff;box-shadow:0 5px 0 #b34d00,var(--shadow)}
+  .bigBtn:active{box-shadow:0 2px 0 #b34d00,var(--shadow)}
+  .buyBtn{background:var(--orange);color:#fff;box-shadow:0 3px 0 #b34d00}
+  .modeCard.selected{border-color:var(--orange);box-shadow:0 0 0 1.5px var(--orange),var(--shadow)}
+  .modeCard.selected::after{background:var(--orange);color:#fff}
+  #hpFill{background:linear-gradient(180deg,#7bf59a,var(--green))}
+  #hpFill.low{background:linear-gradient(180deg,#ffb03a,#f43a1e)}
+  #shieldFill{background:linear-gradient(180deg,#aef1ff,var(--shield))}
+  .xpBar i{background:var(--orange)}
+  .mapSelector{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+  .mapChip{touch-action:manipulation;cursor:pointer;background:var(--panel);border:1px solid var(--line);color:#d7e9f4;border-radius:999px;padding:5px 11px;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:12.5px;box-shadow:var(--shadow)}
+  .mapChip.selected{border-color:var(--orange);color:#fff;background:rgba(255,122,26,.28)}
+  .mapChip:active{transform:scale(.95)}
+  #minimap{position:absolute;top:calc(112px + var(--pad-t));right:calc(12px + var(--pad-r));width:168px;height:84px;background:rgba(11,22,34,.62);border:1px solid rgba(255,255,255,.28);border-radius:12px;box-shadow:var(--shadow)}
+  .stick{transform:scale(var(--stick-scale,1));opacity:var(--touch-opacity,.92)}
+  #stickL{left:calc(18px + var(--pad-l));bottom:calc(18px + var(--pad-b) + var(--touch-lift,0px));transform-origin:bottom left}
+  #stickR{right:calc(18px + var(--pad-r));bottom:calc(18px + var(--pad-b) + var(--touch-lift,0px));transform-origin:bottom right}
+  .tBtn{opacity:var(--touch-opacity,.92)}
+  .settingRange{width:150px;accent-color:var(--orange)}
+  @media (max-height:560px),(orientation:portrait) and (pointer:coarse) and (max-width:900px){
+    #minimap{width:126px;height:63px;top:calc(92px + var(--pad-t))}
+    .mapChip{font-size:11px;padding:4px 8px}
+  }
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b1622" />
@@ -868,6 +908,14 @@
 <body>
 <div id="rotateHint">
   <svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 18.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/></svg>
+</div>
+<div id="splash" role="status" aria-label="লোড হচ্ছে">
+  <div class="splashCard">
+    <div class="splashLogo">মিনি <span>স্ট্রাইক</span></div>
+    <div class="splashSub">দেশি পোলাপানের যুদ্ধ</div>
+    <div class="splashBar"><i id="splashFill"></i></div>
+    <div class="splashStep" id="splashStep">প্রস্তুত হচ্ছে</div>
+  </div>
 </div>
 <div id="game">
   <canvas id="cv"></canvas>
@@ -909,7 +957,7 @@
 
     <div id="topCenter">
       <div id="timerRow">
-        <div id="waveChip" class="slate">LEVEL<b id="waveNum">1</b></div>
+        <div id="waveChip" class="slate">লেভেল<b id="waveNum">1</b></div>
         <div id="timerBox" class="slate"><div id="timerVal">00:00</div></div>
       </div>
       <div id="teamPills">
@@ -920,7 +968,7 @@
     </div>
 
     <div id="topRight">
-      <div id="weaponPanel" class="slate" role="button" aria-label="অস্ত্র বদলাও">
+      <div id="weaponপ্যানেল" class="slate" role="button" aria-label="অস্ত্র বদলাও">
         <svg id="gunSvg" viewBox="0 0 150 46" aria-hidden="true">
           <g fill="#141c22">
             <path d="M6 14h16l4 4h52l3-6h13l2 6h34v6h-32l-3 5H62l-2 12H48l3-12H34l-4 10H18l4-13H8z"/>
@@ -930,7 +978,7 @@
             <path d="M20 27h12l-3 13H17z"/>
           </g>
         </svg>
-        <span id="weaponName">Rifle</span>
+        <span id="weaponName">রাইফেল</span>
         <span id="ammoVal">030 <small>/ 120</small></span>
         <div id="reloadWrap"><div id="reloadFill"></div></div>
       </div>
@@ -945,14 +993,14 @@
       </button>
     </div>
 
-    <div id="killfeed"></div>
+    <canvas id="minimap" width="168" height="84" aria-label="মিনিম্যাপ"></canvas><div id="killfeed"></div>
 
     <div id="hint">
       <kbd>A</kbd><kbd>D</kbd> চলা &nbsp; <kbd>W</kbd> জেটপ্যাক &nbsp; মাউসে তাক, ক্লিকে গুলি &nbsp;
       <kbd>R</kbd> রিলোড &nbsp; <kbd>G</kbd> গ্রেনেড &nbsp; <kbd>Q</kbd> অস্ত্র &nbsp; <kbd>F</kbd> ঘুষি
     </div>
 
-    <div id="banner"><div id="bannerTitle">LEVEL 1</div><div id="bannerSub"></div></div>
+    <div id="banner"><div id="bannerTitle">লেভেল 1</div><div id="bannerSub"></div></div>
   </div>
 
   <div class="stickZone touchUI" id="zoneL"></div>
@@ -1068,10 +1116,10 @@
         <ellipse cx="162" cy="382" rx="104" ry="13" fill="rgba(0,0,0,.24)"/>
         <rect x="88" y="146" width="36" height="112" rx="15" fill="#46545f"/>
         <rect x="96" y="160" width="20" height="34" rx="7" fill="#ffb03a"/>
-        <path class="heroSuit" d="M122 244 L158 244 L150 344 L110 344 Z" fill="#3f7d3a"/>
-        <path class="heroSuit" d="M166 244 L206 244 L228 344 L186 344 Z" fill="#3f7d3a"/>
-        <rect x="98" y="336" width="60" height="27" rx="10" fill="#22282c"/>
-        <rect x="182" y="336" width="64" height="27" rx="10" fill="#22282c"/>
+        <path d="M122 244 L158 244 L150 344 L110 344 Z" fill="#2e8b57"/><path d="M116 276 H154 M113 308 H152" stroke="rgba(255,255,255,.55)" stroke-width="6"/>
+        <path d="M166 244 L206 244 L228 344 L186 344 Z" fill="#2e8b57"/><path d="M172 276 H214 M180 308 H222" stroke="rgba(255,255,255,.55)" stroke-width="6"/>
+        <rect x="98" y="348" width="60" height="13" rx="6" fill="#8a5a38"/>
+        <rect x="182" y="348" width="64" height="13" rx="6" fill="#8a5a38"/>
         <ellipse cx="133" cy="300" rx="18" ry="15" fill="#2c343a"/>
         <ellipse cx="205" cy="300" rx="18" ry="15" fill="#2c343a"/>
         <path class="heroSuit" d="M112 148 Q160 130 208 148 L217 254 Q160 268 103 254 Z" fill="#3f7d3a"/>
@@ -1100,8 +1148,8 @@
         <circle cx="112" cy="98" r="11" fill="#e8b08a"/>
         <circle cx="208" cy="98" r="11" fill="#e8b08a"/>
         <circle cx="160" cy="96" r="47" fill="#e8b08a"/>
-        <path class="heroHelmet" d="M107 94 A53 53 0 0 1 213 94 L221 106 L99 106 Z" fill="#356b31"/>
-        <rect class="heroHelmet" x="95" y="100" width="130" height="14" rx="7" fill="#356b31"/>
+        <path d="M107 94 A53 53 0 0 1 213 94 L221 106 L99 106 Z" fill="#e0524d"/>
+        <rect x="95" y="100" width="130" height="14" rx="7" fill="#d64541"/><path d="M213 100 L238 150 L218 158 L204 112 Z" fill="#d64541"/>
         <ellipse cx="138" cy="62" rx="24" ry="9" fill="rgba(255,255,255,.28)" transform="rotate(-16 138 62)"/>
         <rect x="114" y="106" width="92" height="25" rx="11" fill="#141c22"/>
         <path d="M124 110 L146 110 L134 127 L118 127 Z" fill="rgba(255,255,255,.32)"/>
@@ -1125,8 +1173,8 @@
           </svg>
         </div>
         <div>
-          <div class="profileName">Player</div>
-          <div class="profileMeta"><span id="profileLevel">Lv. 1</span><div class="xpBar"><i id="xpFill"></i></div></div>
+          <div class="profileName">খেলোয়াড়</div>
+          <div class="profileMeta"><span id="profileLevel">স্তর ১</span><div class="xpBar"><i id="xpFill"></i></div></div>
         </div>
       </div>
       <div class="currencyRow">
@@ -1150,44 +1198,44 @@
       <div class="leftRail">
         <button class="railBtn" data-panel="leaderboard">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5h20v6h7a7 7 0 0 1-7 9h-1a11 11 0 0 1-5 6v6h6v6H14v-6h6v-6a11 11 0 0 1-5-6h-1a7 7 0 0 1-7-9h7z" fill="#ffc400" stroke="#b97e06" stroke-width="2.4"/><path d="M24 10l2 4.4 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#fff3c4"/></svg>
-          Leaderboards
+          লিডারবোর্ড
         </button>
         <button class="railBtn" data-panel="daily">
           <span class="badge" id="badgeDaily">!</span>
           <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="32" rx="6" fill="#fff"/><rect x="7" y="10" width="34" height="11" rx="5" fill="#e23b2e"/><rect x="14" y="5" width="5" height="11" rx="2.5" fill="#8a929c"/><rect x="29" y="5" width="5" height="11" rx="2.5" fill="#8a929c"/><path d="M15 31l6 6 12-13" fill="none" stroke="#3fae2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Daily Rewards
+          দৈনিক পুরস্কার
         </button>
         <button class="railBtn" data-panel="crate">
           <span class="badge" id="badgeCrate">!</span>
           <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="13" width="34" height="29" rx="4" fill="#b9834f"/><rect x="7" y="13" width="34" height="9" fill="#96683a"/><path d="M10 25 L38 39 M38 25 L10 39" stroke="#6e451f" stroke-width="4.4"/><rect x="7" y="13" width="34" height="29" rx="4" fill="none" stroke="#6e451f" stroke-width="3.4"/></svg>
-          Supply Crate
+          সাপ্লাই ক্রেট
         </button>
         <button class="railBtn" data-panel="spin">
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#ffd94d"/><path d="M24 5a19 19 0 0 1 16 10H24z" fill="#ff7ac0"/><path d="M40 15a19 19 0 0 1-4 21L24 24z" fill="#35b6ff"/><path d="M36 36a19 19 0 0 1-21 4l9-16z" fill="#57c93a"/><path d="M15 40A19 19 0 0 1 8 15l16 9z" fill="#ffb03a"/><circle cx="24" cy="24" r="6" fill="#22384c" stroke="#fff" stroke-width="2.6"/></svg>
-          Spin &amp; Win
+          স্পিন ও জয়
         </button>
       </div>
 
       <div class="modeStack" role="group" aria-label="গেম মোড বেছে নাও">
         <button class="modeCard modeTdm selected" data-mode="tdm">
           <svg class="modeIcon" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><circle cx="17" cy="22" r="7"/><path d="M8 52v-9a9 9 0 0 1 18 0v9z"/><circle cx="47" cy="22" r="7"/><path d="M38 52v-9a9 9 0 0 1 18 0v9z"/><circle cx="32" cy="16" r="8.5"/><path d="M21 54V40a11 11 0 0 1 22 0v14z"/></g></svg>
-          <span class="modeName">Team Deathmatch</span>
-          <span class="modeSub">Fight Together!</span>
+          <span class="modeName">দলগত লড়াই</span>
+          <span class="modeSub">সতীর্থদের নিয়ে লড়ো</span>
         </button>
         <button class="modeCard modeDm" data-mode="dm">
           <svg class="modeIcon" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"><circle cx="32" cy="32" r="17"/><path d="M32 4v15M32 45v15M4 32h15M45 32h15"/></g><circle cx="32" cy="32" r="4" fill="#fff"/></svg>
-          <span class="modeName">Deathmatch</span>
-          <span class="modeSub">Every Man for Himself!</span>
+          <span class="modeName">একক লড়াই</span>
+          <span class="modeSub">সবাই সবার শত্রু</span>
         </button>
         <button class="modeCard modeCtf" data-mode="ctf">
           <svg class="modeIcon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54 Q32 34 56 54 L56 58 L8 58 Z" fill="#3f7d3a"/><rect x="30" y="8" width="4" height="38" fill="#5a4632"/><path d="M34 9 Q46 4 56 11 Q46 18 34 20 Z" fill="#e23b2e"/></svg>
-          <span class="modeName">Capture The Flag</span>
-          <span class="modeSub">Grab the Flag!</span>
+          <span class="modeName">পতাকা দখল</span>
+          <span class="modeSub">পতাকা এনে ঘাঁটিতে পৌঁছাও</span>
         </button>
         <button class="modeCard modeSurv" data-mode="survival">
           <svg class="modeIcon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5a21 21 0 0 1 21 21c0 8-4 13-9 16v9a5 5 0 0 1-5 5h-2v-7h-5v7h-5v-7h-5v7h-2a5 5 0 0 1-5-5v-9c-5-3-9-8-9-16A21 21 0 0 1 32 5z" fill="#fff"/><circle cx="23" cy="29" r="6" fill="#22385e"/><circle cx="41" cy="29" r="6" fill="#22385e"/><path d="M32 36l-4 8h8z" fill="#22385e"/></svg>
-          <span class="modeName">Survival</span>
-          <span class="modeSub">Last Man Standing!</span>
+          <span class="modeName">টিকে থাকা</span>
+          <span class="modeSub">শেষ পর্যন্ত টিকে থাকো</span>
         </button>
       </div>
     </div>
@@ -1196,41 +1244,47 @@
       <div class="bottomBtns">
         <button class="bottomBtn" data-panel="character">
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="9" fill="#fff"/><path d="M8 42v-4a16 13 0 0 1 32 0v4z" fill="#fff"/></svg>
-          Character
+          চরিত্র
         </button>
         <button class="bottomBtn" data-panel="weapons">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 17h34l3 3v5H29l-3 15h-9l3-15H13l-2 8H5z" fill="#fff"/><rect x="36" y="14" width="8" height="5" rx="2" fill="#fff"/></svg>
-          Weapons
+          অস্ত্র
         </button>
         <button class="bottomBtn" data-panel="customize">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 7a7 7 0 0 0 14 0l11 6-5 9-5-3v22H16V19l-5 3-5-9z" fill="#fff"/></svg>
-          Customize
+          সাজসজ্জা
         </button>
         <button class="bottomBtn" data-panel="shop">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7h6l5 25h24l5-18H13" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="40" r="4.4" fill="#fff"/><circle cx="37" cy="40" r="4.4" fill="#fff"/></svg>
-          Shop
+          দোকান
         </button>
       </div>
       <div class="playWrap">
+        <div class="mapSelector" role="group" aria-label="ম্যাপ বেছে নাও">
+          <button class="mapChip" data-map="jungle">জঙ্গল</button>
+          <button class="mapChip" data-map="city">ভাঙা শহর</button>
+          <button class="mapChip" data-map="desert">মরুভূমি</button>
+          <button class="mapChip" data-map="snow">বরফ</button>
+        </div>
         <button class="levelPill" id="levelPill">লেভেল ১ · জঙ্গল ▾</button>
-        <button id="playBtn">PLAY »
-          <span id="playSub">Team Deathmatch · লেভেল ১</span>
+        <button id="playBtn">খেলো
+          <span id="playSub">দলগত লড়াই · লেভেল ১</span>
         </button>
       </div>
     </div>
   </div>
 
-  <div class="overlay" id="homePanel">
+  <div class="overlay" id="homeপ্যানেল">
     <div class="panelCard">
       <div class="panelHead">
-        <h2 id="panelTitle">Panel</h2>
+        <h2 id="panelTitle">প্যানেল</h2>
         <button class="panelClose" id="panelClose" aria-label="বন্ধ করো">✕</button>
       </div>
       <div id="panelBody"></div>
     </div>
   </div>
 
-  <div class="overlay" id="levelsPanel">
+  <div class="overlay" id="levelsপ্যানেল">
     <div class="panelCard">
       <div class="panelHead">
         <h2>লেভেল বেছে নাও</h2>
@@ -1330,14 +1384,14 @@
   var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
   function bn(n) { return String(Math.round(n)).replace(/[0-9]/g, function (d) { return BN[+d]; }); }
 
-  /* ---------------- Weapons ---------------- */
+  /* ---------------- অস্ত্র ---------------- */
   var WEAPONS = {
-    pistol:  { name: "Pistol",  dmg: 14, rate: 240, mag: 12, reload: 800,  speed: 950,  spread: 0.02,  pellets: 1, auto: false, kick: 30,  len: 26, color: "#cfd8e3", pitch: 900,  reserve: Infinity },
-    rifle:   { name: "Rifle",   dmg: 13, rate: 125, mag: 30, reload: 1200, speed: 1050, spread: 0.032, pellets: 1, auto: true,  kick: 26,  len: 42, color: "#8bf25e", pitch: 700,  reserve: 120 },
-    smg:     { name: "SMG",     dmg: 9,  rate: 68,  mag: 40, reload: 1100, speed: 980,  spread: 0.075, pellets: 1, auto: true,  kick: 14,  len: 34, color: "#35b6ff", pitch: 1050, reserve: 200 },
-    shotgun: { name: "Shotgun", dmg: 8,  rate: 780, mag: 6,  reload: 1600, speed: 900,  spread: 0.17,  pellets: 7, auto: false, kick: 190, len: 44, color: "#ff9d2e", pitch: 420,  reserve: 30 },
-    sniper:  { name: "Sniper",  dmg: 62, rate: 1150, mag: 5, reload: 1700, speed: 1750, spread: 0.002, pellets: 1, auto: false, kick: 240, len: 56, color: "#c792ff", pitch: 340,  reserve: 20 },
-    rocket:  { name: "Missile", dmg: 64, rate: 1050, mag: 4, reload: 2000, speed: 620,  spread: 0.01,  pellets: 1, auto: false, kick: 150, len: 50, color: "#ff5d4d", pitch: 260,  reserve: 12, explosive: true, homing: true }
+    pistol:  { name: "পিস্তল",  dmg: 14, rate: 240, mag: 12, reload: 800,  speed: 950,  spread: 0.02,  pellets: 1, auto: false, kick: 30,  len: 26, color: "#cfd8e3", pitch: 900,  reserve: Infinity },
+    rifle:   { name: "রাইফেল",   dmg: 13, rate: 125, mag: 30, reload: 1200, speed: 1050, spread: 0.032, pellets: 1, auto: true,  kick: 26,  len: 42, color: "#8bf25e", pitch: 700,  reserve: 120 },
+    smg:     { name: "এসএমজি",     dmg: 9,  rate: 68,  mag: 40, reload: 1100, speed: 980,  spread: 0.075, pellets: 1, auto: true,  kick: 14,  len: 34, color: "#35b6ff", pitch: 1050, reserve: 200 },
+    shotgun: { name: "শটগান", dmg: 8,  rate: 780, mag: 6,  reload: 1600, speed: 900,  spread: 0.17,  pellets: 7, auto: false, kick: 190, len: 44, color: "#ff9d2e", pitch: 420,  reserve: 30 },
+    sniper:  { name: "স্নাইপার",  dmg: 62, rate: 1150, mag: 5, reload: 1700, speed: 1750, spread: 0.002, pellets: 1, auto: false, kick: 240, len: 56, color: "#c792ff", pitch: 340,  reserve: 20 },
+    rocket:  { name: "মিসাইল", dmg: 64, rate: 1050, mag: 4, reload: 2000, speed: 620,  spread: 0.01,  pellets: 1, auto: false, kick: 150, len: 50, color: "#ff5d4d", pitch: 260,  reserve: 12, explosive: true, homing: true }
   };
   var PICKUP_WEAPONS = ["smg", "shotgun", "sniper", "rocket", "rifle"];
   /* Rounds that come with a weapon: what a fallen enemy's gun still holds,
@@ -1452,9 +1506,9 @@
       playerSkin: { suit: "#eef3f7", vest: "#b9c9d6", helmet: "#f4f8fb", skin: "#e8b08a" }
     }
   };
-  var LEVEL_THEMES = ["jungle", "jungle", "city", "desert", "snow", "city", "desert", "snow", "jungle", "city"];
+  var লেভেল_THEMES = ["jungle", "jungle", "city", "desert", "snow", "city", "desert", "snow", "jungle", "city"];
   var curThemeKey = "jungle", curTheme = THEMES.jungle;
-  function themeForLevel(n) { return LEVEL_THEMES[(n - 1) % LEVEL_THEMES.length]; }
+  function themeForLevel(n) { return লেভেল_THEMES[(n - 1) % লেভেল_THEMES.length]; }
   function setTheme(key) {
     curThemeKey = key;
     curTheme = THEMES[key];
@@ -1464,10 +1518,10 @@
      Coins and gems are earned by playing: kills, level wins, daily rewards,
      supply crates and the prize wheel. They buy weapons and outfits. */
   var MODES = {
-    tdm: { name: "Team Deathmatch", objective: "সতীর্থদের নিয়ে সব শত্রু শেষ করো" },
-    dm: { name: "Deathmatch", objective: "সবাই সবার শত্রু, শেষ পর্যন্ত টিকে থাকো" },
-    ctf: { name: "Capture The Flag", objective: "ডানের ঘাঁটি থেকে পতাকা এনে বাঁয়ের ঘাঁটিতে পৌঁছাও, মোট ২ বার" },
-    survival: { name: "Survival", objective: "শত্রু আসতেই থাকবে, যতক্ষণ পারো টিকে থাকো" }
+    tdm: { name: "দলগত লড়াই", objective: "সতীর্থদের নিয়ে সব শত্রু শেষ করো" },
+    dm: { name: "একক লড়াই", objective: "সবাই সবার শত্রু, শেষ পর্যন্ত টিকে থাকো" },
+    ctf: { name: "পতাকা দখল", objective: "ডানের ঘাঁটি থেকে পতাকা এনে বাঁয়ের ঘাঁটিতে পৌঁছাও, মোট ২ বার" },
+    survival: { name: "টিকে থাকা", objective: "শত্রু আসতেই থাকবে, যতক্ষণ পারো টিকে থাকো" }
   };
   var selectedMode = "tdm", selectedLevel = 1, gameMode = "tdm";
   var OUTFITS = {
@@ -1491,7 +1545,7 @@
   };
   var profile = {
     coins: 250, gems: 10, xp: 0,
-    ownedWeapons: { pistol: true, rifle: true }, startWeapon: "rifle",
+    ownedঅস্ত্র: { pistol: true, rifle: true }, startWeapon: "rifle",
     outfit: "auto", ownedOutfits: { auto: true, green: true },
     bestScores: [], dailyAt: 0, crateAt: 0, spinFree: true
   };
@@ -1522,7 +1576,7 @@
     var set = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
     set("coinVal", profile.coins.toLocaleString("en-US"));
     set("gemVal", profile.gems.toLocaleString("en-US"));
-    set("profileLevel", "Lv. " + profileLevel());
+    set("profileLevel", "স্তর " + bn(profileLevel()));
     var xp = document.getElementById("xpFill");
     if (xp) xp.style.width = Math.round((profile.xp % 300) / 300 * 100) + "%";
     var now = Date.now();
@@ -1559,13 +1613,13 @@
   var BOT_NAMES = ["VIPER", "GHOST", "RAFI", "TANVIR", "SHADOW", "HAWK", "RANA", "FAHIM", "COBRA", "ARIF", "STORM", "NAIM", "BLAZE", "SAKIB", "RONIN", "IMRAN"];
   var nameIdx = 0;
 
-  function makeSoldier(x, y, isPlayer, skinIdx) {
+  function makeSoldier(x, y, isখেলোয়াড়, skinIdx) {
     return {
       x: x - 14, y: y - 58, w: 28, h: 58, vx: 0, vy: 0,
       hp: 100, maxHp: 100, shield: 0, facing: 1, aim: 0,
       grounded: false, groundPlat: null, walk: 0, thrusting: false,
-      isPlayer: !!isPlayer, team: isPlayer ? "blue" : "red", skin: SKINS[skinIdx % SKINS.length],
-      name: isPlayer ? "MU" : BOT_NAMES[(nameIdx++) % BOT_NAMES.length],
+      isখেলোয়াড়: !!isখেলোয়াড়, team: isখেলোয়াড় ? "blue" : "red", skin: SKINS[skinIdx % SKINS.length],
+      name: isখেলোয়াড় ? "MU" : BOT_NAMES[(nameIdx++) % BOT_NAMES.length],
       flash: 0, hitFlash: 0, dead: false, dropTimer: 0, fuel: 100,
       weapon: "rifle", nextShot: 0, reloadingUntil: 0, reloadStart: 0,
       think: rand(0, 0.4), moveDir: 0, wantJet: false, burstLeft: 0, burstPause: rand(0.4, 1.2),
@@ -1577,7 +1631,7 @@
      Difficulty ramps gently: level 1 sends one slow, weak enemy at a time
      from far away, after a ready pause, and the player starts shielded.
      Later levels add numbers, speed, aim and heavier weapons. */
-  var LEVELS = [
+  var লেভেলS = [
     { name: "প্রথম লড়াই",   count: 3,  maxAlive: 1, hp: 42,  dmg: 0.30, speed: 188, aimErr: 0.24,  range: 600, reaction: 2.2, burst: 2, pause: [2.3, 3.1], fireMul: 2.0, firstDelay: 3.0, spawnEvery: 2.6, shield: 50, weapons: ["rifle"], hint: "একজন করে আসবে, ভয় নেই" },
     { name: "জঙ্গলের পথ",    count: 4,  maxAlive: 1, hp: 50,  dmg: 0.36, speed: 198, aimErr: 0.21,  range: 650, reaction: 1.9, burst: 3, pause: [2.0, 2.8], fireMul: 1.85, firstDelay: 2.8, spawnEvery: 2.4, shield: 40, weapons: ["rifle", "rifle", "smg"], hint: "জেটপ্যাকে ওপরে উঠে সুবিধা নাও" },
     { name: "ভাঙা শহর",    count: 5,  maxAlive: 2, hp: 58,  dmg: 0.42, speed: 208, aimErr: 0.18,  range: 700, reaction: 1.6, burst: 3, pause: [1.8, 2.5], fireMul: 1.7, firstDelay: 2.6, spawnEvery: 2.2, shield: 35, weapons: ["rifle", "smg", "rifle", "rifle", "rocket"], hint: "মিসাইলধারীকে মারলে লঞ্চারটা তোমার" },
@@ -1590,8 +1644,8 @@
     { name: "শহরে ফাইনাল",  count: 16, maxAlive: 4, hp: 132, dmg: 0.85, speed: 264, aimErr: 0.06,  range: 900, reaction: 0.7, burst: 7, pause: [0.95, 1.4], fireMul: 1.25, firstDelay: 2.2, spawnEvery: 1.5, shield: 20, weapons: ["rifle", "smg", "shotgun", "sniper", "rocket", "rifle"], hint: "সব শেখা কাজে লাগাও, সৈনিক" }
   ];
   function levelConfig(n) {
-    if (n <= LEVELS.length) return LEVELS[n - 1];
-    var extra = n - LEVELS.length;
+    if (n <= লেভেলS.length) return লেভেলS[n - 1];
+    var extra = n - লেভেলS.length;
     return {
       name: "অসীম মোড", count: 16 + extra * 2, maxAlive: 5,
       hp: Math.min(230, 132 + extra * 12), dmg: Math.min(0.95, 0.85 + extra * 0.03),
@@ -1603,8 +1657,8 @@
   }
   var completedLevels = {};
   function nextIncompleteLevel() {
-    for (var i = 1; i <= LEVELS.length; i++) if (!completedLevels[i]) return i;
-    return LEVELS.length + 1;
+    for (var i = 1; i <= লেভেলS.length; i++) if (!completedLevels[i]) return i;
+    return লেভেলS.length + 1;
   }
 
   var player = null, enemies = [], allies = [], bullets = [], particles = [], pickups = [], grenades = [], floaters = [];
@@ -1619,13 +1673,13 @@
     nameIdx = randi(0, BOT_NAMES.length - 1);
     player = makeSoldier(1200, 752, true, 0);
     player.guns = { pistol: { mag: WEAPONS.pistol.mag, reserve: Infinity }, rifle: { mag: 30, reserve: 120 } };
-    Object.keys(profile.ownedWeapons).forEach(function (wk) {
+    Object.keys(profile.ownedঅস্ত্র).forEach(function (wk) {
       if (!player.guns[wk]) {
         var total = SUPPLY_AMMO[wk] || WEAPONS[wk].mag;
         player.guns[wk] = { mag: Math.min(WEAPONS[wk].mag, total), reserve: Math.max(0, total - WEAPONS[wk].mag) };
       }
     });
-    player.weapon = profile.ownedWeapons[profile.startWeapon] ? profile.startWeapon : "rifle";
+    player.weapon = profile.ownedঅস্ত্র[profile.startWeapon] ? profile.startWeapon : "rifle";
     player.grenades = 3;
     grenadeCount = 3;
     enemies = []; allies = []; allyRespawnAt = []; bullets = []; particles = []; pickups = []; grenades = []; floaters = [];
@@ -1701,7 +1755,7 @@
     player.grenades = Math.max(player.grenades, 3);
     if (player.guns && player.guns.rifle) player.guns.rifle.reserve = Math.max(player.guns.rifle.reserve, 90);
     lastHurtAt = timeNow;
-    showBanner("LEVEL " + n, cfg.name + " · " + MODES[gameMode].objective, 3400);
+    showBanner("লেভেল " + n, cfg.name + " · " + MODES[gameMode].objective, 3400);
     updateHomeUI();
     updateHUD(true);
   }
@@ -1952,7 +2006,7 @@
   }
   bindTap("tGrenade", throwGrenade);
   bindTap("grenadeBtn", throwGrenade);
-  bindTap("weaponPanel", swapWeapon);
+  bindTap("weaponপ্যানেল", swapWeapon);
   bindTap("tReload", startReload);
   bindTap("tMelee", doMelee);
   bindHold("tJet", function (on) { jetBtnHeld = on; });
@@ -2006,9 +2060,9 @@
       var a = angle + rand(-w.spread, w.spread) + (w.pellets > 1 ? (i / (w.pellets - 1) - 0.5) * w.spread * 1.4 : 0);
       bullets.push({
         x: tip.x, y: tip.y, vx: Math.cos(a) * w.speed, vy: Math.sin(a) * w.speed,
-        dmg: w.dmg * (dmgMul || 1), fromPlayer: e.isPlayer || e.team === "blue", life: 1.7,
+        dmg: w.dmg * (dmgMul || 1), fromখেলোয়াড়: e.isখেলোয়াড় || e.team === "blue", life: 1.7,
         explosive: !!w.explosive, homing: !!w.homing, weapon: e.weapon, trail: [],
-        team: e.team || (e.isPlayer ? "blue" : "red"), shooter: e
+        team: e.team || (e.isখেলোয়াড় ? "blue" : "red"), shooter: e
       });
     }
     e.flash = 0.055;
@@ -2016,7 +2070,7 @@
     if (!e.grounded) e.vy -= Math.sin(angle) * w.kick * 0.28;
     spawnParticles(tip.x, tip.y, w.explosive ? 10 : 3, "#ffd94d", 90, 0.16, 3);
     if (w.explosive) spawnParticles(tip.x, tip.y, 8, "#cfd8e3", 60, 0.5, 5);
-    var vol = e.isPlayer ? 0.34 : e.team === "blue" ? 0.16 : clamp(0.3 - Math.hypot(e.x - player.x, e.y - player.y) / 2600, 0.03, 0.3);
+    var vol = e.isখেলোয়াড় ? 0.34 : e.team === "blue" ? 0.16 : clamp(0.3 - Math.hypot(e.x - player.x, e.y - player.y) / 2600, 0.03, 0.3);
     shootSound(e.weapon, vol);
   }
 
@@ -2087,13 +2141,13 @@
     grenades.push({
       x: player.x + 14 + Math.cos(a) * 20, y: player.y + 20 + Math.sin(a) * 20,
       vx: Math.cos(a) * 560 + player.vx * 0.5, vy: Math.sin(a) * 560 - 150,
-      fuse: 1.7, fromPlayer: true
+      fuse: 1.7, fromখেলোয়াড়: true
     });
     tone(600, 0.07, "sine", 0.12, 900);
     updateHUD(true);
   }
 
-  function explode(x, y, radius, dmg, fromPlayer, team, shooter) {
+  function explode(x, y, radius, dmg, fromখেলোয়াড়, team, shooter) {
     spawnParticles(x, y, 34, "#ff9d2e", 420, 0.55, 6, 500);
     spawnParticles(x, y, 22, "#ff5d4d", 300, 0.45, 5, 300);
     spawnParticles(x, y, 18, "#5a6672", 170, 0.9, 8, -140);
@@ -2110,10 +2164,10 @@
         var kb = 460 * f;
         e.vx += (e.x + 14 - x) / Math.max(24, d) * kb;
         e.vy -= 330 * f;
-        damage(e, dmg * f * (isSelf ? 0.45 : 1), fromPlayer, false, atkTeam);
+        damage(e, dmg * f * (isSelf ? 0.45 : 1), fromখেলোয়াড়, false, atkTeam);
       }
     }
-    var atkTeam = team || (fromPlayer ? "blue" : "red");
+    var atkTeam = team || (fromখেলোয়াড় ? "blue" : "red");
     if (atkTeam === "blue" || atkTeam === "ffa") {
       enemies.slice().forEach(function (e) { if (e !== shooter) hurtEnt(e, false); });
     }
@@ -2129,7 +2183,7 @@
     barrels.forEach(function (b) {
       if (!b.dead && dist2(b.x, b.y - 26, x, y) < (radius + 30) * (radius + 30) && Math.hypot(b.x - x, b.y - 26 - y) > 8) {
         b.dead = true;
-        setTimeout(function () { if (state === "playing") explode(b.x, b.y - 26, 128, 72, fromPlayer, atkTeam, shooter); }, 110);
+        setTimeout(function () { if (state === "playing") explode(b.x, b.y - 26, 128, 72, fromখেলোয়াড়, atkTeam, shooter); }, 110);
       }
     });
   }
@@ -2139,9 +2193,9 @@
     if (Math.random() < 0.4) dropPickup(p.x + 32, p.y + 10);
   }
 
-  function damage(e, dmg, fromPlayer, headshot, killerTeam) {
+  function damage(e, dmg, fromখেলোয়াড়, headshot, killerTeam) {
     if (e.dead || state !== "playing") return;
-    if (e.isPlayer) {
+    if (e.isখেলোয়াড়) {
       if (timeNow < (e.graceUntil || 0)) return;
       var left = dmg;
       if (e.shield > 0) { var absorbed = Math.min(e.shield, left); e.shield -= absorbed; left -= absorbed; }
@@ -2150,16 +2204,16 @@
       lastHurtAt = timeNow;
       if (navigator.vibrate) navigator.vibrate(18);
       tone(180, 0.1, "sawtooth", 0.14, 90);
-      if (e.hp <= 0) { e.hp = 0; killPlayer(); }
+      if (e.hp <= 0) { e.hp = 0; killখেলোয়াড়(); }
     } else {
       e.hp -= dmg;
       e.hitFlash = 0.09;
-      if (fromPlayer) {
+      if (fromখেলোয়াড়) {
         addFloater(e.x + 14 + rand(-8, 8), e.y - 8, String(Math.round(dmg)), headshot ? "#ffd94d" : "#ffffff", headshot);
         tone(headshot ? 1500 : 1150, 0.04, "square", 0.07);
       }
       spawnParticles(e.x + 14, e.y + 26, 5, "#ffd94d", 170, 0.3, 3.4, 500);
-      if (e.hp <= 0) { if (e.team === "blue") killAlly(e); else killEnemy(e, fromPlayer, headshot, killerTeam); }
+      if (e.hp <= 0) { if (e.team === "blue") killAlly(e); else killEnemy(e, fromখেলোয়াড়, headshot, killerTeam); }
     }
     updateHUD();
   }
@@ -2173,13 +2227,13 @@
     allyRespawnAt.push(timeNow + 5);
     updateHUD(true);
   }
-  function killEnemy(e, fromPlayer, headshot, killerTeam) {
+  function killEnemy(e, fromখেলোয়াড়, headshot, killerTeam) {
     e.dead = true;
     spawnParticles(e.x + 14, e.y + 30, 26, e.skin.suit, 300, 0.7, 6, 650);
     spawnParticles(e.x + 14, e.y + 30, 12, "#ffffff", 210, 0.45, 4, 400);
     tone(320, 0.16, "square", 0.12, 70);
     if (killerTeam === "ffa" && e.team === "ffa") botKills++;
-    if (fromPlayer) {
+    if (fromখেলোয়াড়) {
       kills++;
       var pts = 100 + (headshot ? 50 : 0);
       score += pts;
@@ -2192,7 +2246,7 @@
     enemies = enemies.filter(function (x) { return x !== e; });
     updateHUD(true);
   }
-  function killPlayer() {
+  function killখেলোয়াড়() {
     player.dead = true;
     playerDeaths++; updateHUD(true);
     spawnParticles(player.x + 14, player.y + 30, 40, player.skin.suit, 340, 0.9, 7, 650);
@@ -2267,7 +2321,7 @@
     if (thrust && e.fuel > 0) {
       e.vy -= 2650 * dt;
       e.vy = Math.max(e.vy, -445);
-      e.fuel = Math.max(0, e.fuel - (e.isPlayer ? 36 : 30) * dt);
+      e.fuel = Math.max(0, e.fuel - (e.isখেলোয়াড় ? 36 : 30) * dt);
       e.thrusting = true;
       if (Math.random() < 0.85) {
         particles.push({
@@ -2383,14 +2437,14 @@
     }
   }
 
-  /* ---------------- Player update ---------------- */
+  /* ---------------- খেলোয়াড় update ---------------- */
   function angDiff(a, b) { return ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI; }
   function deadzone(v) {
     var a = Math.abs(v);
     if (a < 0.1) return 0;
     return (v < 0 ? -1 : 1) * Math.min(1, (a - 0.1) / 0.9);
   }
-  function updatePlayer(dt) {
+  function updateখেলোয়াড়(dt) {
     if (player.dead) { applyGravity(player, dt, false); moveEntity(player, dt); return; }
     var move = 0;
     if (keys["a"] || keys["arrowleft"]) move -= 1;
@@ -2487,7 +2541,7 @@
           var want = Math.atan2(target.y + 29 - b.y, target.x + 14 - b.x);
           var diff = angDiff(want, cur);
           if (Math.abs(diff) < 1.9) {
-            var turn = clamp(diff, -1, 1) * (b.fromPlayer ? 2.7 : 1.05) * dt;
+            var turn = clamp(diff, -1, 1) * (b.fromখেলোয়াড় ? 2.7 : 1.05) * dt;
             var spd = Math.min(790, Math.hypot(b.vx, b.vy) + 260 * dt);
             b.vx = Math.cos(cur + turn) * spd;
             b.vy = Math.sin(cur + turn) * spd;
@@ -2509,15 +2563,15 @@
           if (!bar.dead && Math.abs(b.x - bar.x) < 17 && b.y > bar.y - 52 && b.y < bar.y) {
             bar.hp -= b.dmg;
             alive = false;
-            if (b.explosive) explode(b.x, b.y, 122, b.dmg, b.fromPlayer, b.team, b.shooter);
-            if (bar.hp <= 0 && !bar.dead) { bar.dead = true; explode(bar.x, bar.y - 26, 132, 74, b.fromPlayer, b.team, b.shooter); if (b.fromPlayer) score += 25; }
+            if (b.explosive) explode(b.x, b.y, 122, b.dmg, b.fromখেলোয়াড়, b.team, b.shooter);
+            if (bar.hp <= 0 && !bar.dead) { bar.dead = true; explode(bar.x, bar.y - 26, 132, 74, b.fromখেলোয়াড়, b.team, b.shooter); if (b.fromখেলোয়াড়) score += 25; }
           }
         }
         if (!alive) break;
         var p = pointInPlat(b.x, b.y);
         if (p) {
           alive = false;
-          if (b.explosive) explode(b.x, b.y, 122, b.dmg, b.fromPlayer, b.team, b.shooter);
+          if (b.explosive) explode(b.x, b.y, 122, b.dmg, b.fromখেলোয়াড়, b.team, b.shooter);
           else {
             spawnParticles(b.x, b.y, 4, "#ffe9a8", 150, 0.25, 2.6, 500);
             if (p.type === "crate") { p.hp -= b.dmg; if (p.hp <= 0) breakCrate(p); }
@@ -2534,8 +2588,8 @@
             alive = false;
             var head = b.y < e.y + 17;
             if (b.shooter === player) shotsHit++;
-            if (b.explosive) explode(b.x, b.y, 122, b.dmg, b.fromPlayer, b.team, b.shooter);
-            else damage(e, b.dmg * (head ? 1.9 : 1), b.fromPlayer, head, b.team);
+            if (b.explosive) explode(b.x, b.y, 122, b.dmg, b.fromখেলোয়াড়, b.team, b.shooter);
+            else damage(e, b.dmg * (head ? 1.9 : 1), b.fromখেলোয়াড়, head, b.team);
             break;
           }
         }
@@ -2560,7 +2614,7 @@
       });
       if (g.y > 1054) { g.y = 1054; g.vy *= -0.42; g.vx *= 0.72; }
       g.x = clamp(g.x, 12, WORLD_W - 12);
-      if (g.fuse <= 0) explode(g.x, g.y, 126, 68, g.fromPlayer, "blue", player);
+      if (g.fuse <= 0) explode(g.x, g.y, 126, 68, g.fromখেলোয়াড়, "blue", player);
       else next.push(g);
     });
     grenades = next;
@@ -2702,8 +2756,8 @@
     clearTimeout(hintTimer);
     hintTimer = setTimeout(function () { document.body.classList.add("hintOff"); }, 9000);
     document.getElementById("menuOverlay").classList.remove("open");
-    document.getElementById("homePanel").classList.remove("open");
-    document.getElementById("levelsPanel").classList.remove("open");
+    document.getElementById("homeপ্যানেল").classList.remove("open");
+    document.getElementById("levelsপ্যানেল").classList.remove("open");
     document.getElementById("pauseOverlay").classList.remove("open");
     document.getElementById("overOverlay").classList.remove("open");
     document.getElementById("levelOverlay").classList.remove("open");
@@ -2742,7 +2796,7 @@
     earn(coinReward, 2, 60);
     recordScore();
     var stars = player.hp >= 70 ? 3 : player.hp >= 40 ? 2 : 1;
-    if (wave <= LEVELS.length) completedLevels[wave] = Math.max(completedLevels[wave] || 0, stars);
+    if (wave <= লেভেলS.length) completedLevels[wave] = Math.max(completedLevels[wave] || 0, stars);
     bullets = []; grenades = [];
     state = "cleared";
     setBodyState();
@@ -2751,12 +2805,12 @@
     setTimeout(function () { tone(880, 0.18, "square", 0.13); }, 130);
     setTimeout(function () { tone(1175, 0.22, "square", 0.13); }, 270);
     document.getElementById("levelTitle").textContent =
-      wave === LEVELS.length ? "তুমি জিতেছো" : "লেভেল " + bn(wave) + " শেষ";
+      wave === লেভেলS.length ? "তুমি জিতেছো" : "লেভেল " + bn(wave) + " শেষ";
     var starHtml = "";
     for (var i = 1; i <= 3; i++) starHtml += '<span class="' + (i <= stars ? "on" : "") + '">\u2605</span>';
     document.getElementById("levelStars").innerHTML = starHtml;
     document.getElementById("levelSub").textContent =
-      wave === LEVELS.length ? "সব ১০টা লেভেল শেষ। এবার অসীম মোডে দেখো কতক্ষণ টিকতে পারো।" :
+      wave === লেভেলS.length ? "সব ১০টা লেভেল শেষ। এবার অসীম মোডে দেখো কতক্ষণ টিকতে পারো।" :
       (wave === 1 ? "দারুণ। পরের লেভেলেও একজন করেই আসবে, শুধু একটু বেশি।" :
       "দারুণ খেলেছো। পরের লেভেল: " + levelConfig(wave + 1).name + ", শত্রু " + bn(levelConfig(wave + 1).count) + " জন।") +
       " পুরস্কার: +" + bn(coinReward) + " কয়েন, +২ জেম।";
@@ -2765,7 +2819,7 @@
     document.getElementById("lvHp").textContent = bn(player.hp);
     document.getElementById("lvBonus").textContent = bn(bonus);
     document.getElementById("nextLevelLabel").textContent =
-      wave >= LEVELS.length ? "অসীম মোডে যাও" : "লেভেল " + bn(wave + 1) + " খেলো";
+      wave >= লেভেলS.length ? "অসীম মোডে যাও" : "লেভেল " + bn(wave + 1) + " খেলো";
     buildLevelGrid();
     setTimeout(function () {
       if (state === "cleared") document.getElementById("levelOverlay").classList.add("open");
@@ -2791,7 +2845,7 @@
     var grid = document.getElementById("levelGrid");
     if (!grid) return;
     grid.innerHTML = "";
-    LEVELS.forEach(function (cfg, idx) {
+    লেভেলS.forEach(function (cfg, idx) {
       var n = idx + 1;
       var btn = document.createElement("button");
       btn.className = "levelBtn" + (n >= 8 ? " hard" : n >= 4 ? " mid" : "") + (completedLevels[n] ? " done" : "") + (n === selectedLevel ? " selected" : "");
@@ -2807,12 +2861,12 @@
     endless.className = "levelBtn endless";
     endless.setAttribute("aria-label", "অসীম মোড");
     endless.innerHTML = '<span class="lvNum">অসীম মোড</span><span class="lvMeta">লেভেল ১০ এর পর · কতক্ষণ টিকতে পারো দেখো</span>';
-    endless.addEventListener("pointerdown", function (e) { e.preventDefault(); selectLevel(LEVELS.length + 1); });
+    endless.addEventListener("pointerdown", function (e) { e.preventDefault(); selectLevel(লেভেলS.length + 1); });
     endless.addEventListener("click", function (e) { e.preventDefault(); });
     grid.appendChild(endless);
   }
   function selectLevel(n) {
-    selectedLevel = Math.min(n, LEVELS.length);
+    selectedLevel = Math.min(n, লেভেলS.length);
     updateHomeUI();
     startGame(n);
   }
@@ -2835,10 +2889,10 @@
     document.getElementById("pauseOverlay").classList.remove("open");
     document.getElementById("overOverlay").classList.remove("open");
     document.getElementById("levelOverlay").classList.remove("open");
-    document.getElementById("homePanel").classList.remove("open");
-    document.getElementById("levelsPanel").classList.remove("open");
+    document.getElementById("homeপ্যানেল").classList.remove("open");
+    document.getElementById("levelsপ্যানেল").classList.remove("open");
     document.getElementById("menuOverlay").classList.add("open");
-    selectedLevel = Math.min(wave, LEVELS.length);
+    selectedLevel = Math.min(wave, লেভেলS.length);
     buildLevelGrid();
     resetGame(true);
     updateHomeUI();
@@ -2861,13 +2915,13 @@
     });
   }
   function bindButton(id, fn) { bindEl(document.getElementById(id), fn); }
-  bindButton("playBtn", function () { ensureAudio(); buildLevelGrid(); document.getElementById("levelsPanel").classList.add("open"); });
-  bindButton("levelPill", function () { ensureAudio(); buildLevelGrid(); document.getElementById("levelsPanel").classList.add("open"); });
-  bindButton("levelsClose", function () { document.getElementById("levelsPanel").classList.remove("open"); });
-  bindButton("panelClose", function () { document.getElementById("homePanel").classList.remove("open"); });
+  bindButton("playBtn", function () { ensureAudio(); buildLevelGrid(); document.getElementById("levelsপ্যানেল").classList.add("open"); });
+  bindButton("levelPill", function () { ensureAudio(); buildLevelGrid(); document.getElementById("levelsপ্যানেল").classList.add("open"); });
+  bindButton("levelsClose", function () { document.getElementById("levelsপ্যানেল").classList.remove("open"); });
+  bindButton("panelClose", function () { document.getElementById("homeপ্যানেল").classList.remove("open"); });
   bindButton("coinPlus", function () { toast("কয়েন কিনতে হয় না, শত্রু মারলেই কয়েন পাবে"); });
   bindButton("gemPlus", function () { toast("জেম পাবে লেভেল জিতলে, ডেইলি রিওয়ার্ড আর স্পিনে"); });
-  bindButton("settingsBtn", function () { ensureAudio(); openPanel("settings"); });
+  bindButton("settingsBtn", function () { ensureAudio(); openপ্যানেল("settings"); });
   if (document.querySelectorAll) {
     document.querySelectorAll(".modeCard").forEach(function (card) {
       bindEl(card, function () {
@@ -2878,7 +2932,7 @@
       });
     });
     document.querySelectorAll("[data-panel]").forEach(function (btn) {
-      bindEl(btn, function () { ensureAudio(); openPanel(btn.getAttribute("data-panel")); });
+      bindEl(btn, function () { ensureAudio(); openপ্যানেল(btn.getAttribute("data-panel")); });
     });
   }
   bindButton("resumeBtn", resumeGame);
@@ -2892,7 +2946,7 @@
   bindButton("menuBtn3", goMenu);
 
   /* ---------------- Home panels ---------------- */
-  var currentPanel = null, wheelRot = 0, spinning = false;
+  var currentপ্যানেল = null, wheelRot = 0, spinning = false;
   var SPIN_PRIZES = [
     { coins: 50, label: "50$" }, { gems: 5, label: "5◆" }, { coins: 100, label: "100$" },
     { gems: 2, label: "2◆" }, { coins: 200, label: "200$" }, { gems: 10, label: "10◆" },
@@ -2916,7 +2970,7 @@
       '<div class="grow"><div class="itemName">' + o.name + '</div><div class="itemSub">' + o.sub + '</div></div>' + btn + '</div>';
   }
   function weaponRow(key) {
-    var owned = !!profile.ownedWeapons[key];
+    var owned = !!profile.ownedঅস্ত্র[key];
     var btn = owned
       ? (profile.startWeapon === key
           ? '<button class="buyBtn owned" disabled>শুরুর অস্ত্র</button>'
@@ -2925,16 +2979,16 @@
     return '<div class="shopRow"><div class="swatchDot" style="background:' + WEAPONS[key].color + '"></div>' +
       '<div class="grow"><div class="itemName">' + WEAPONS[key].name + '</div><div class="itemSub">' + WEAPON_SUB[key] + '</div></div>' + btn + '</div>';
   }
-  function openPanel(name) {
-    currentPanel = name;
+  function openপ্যানেল(name) {
+    currentপ্যানেল = name;
     var title = document.getElementById("panelTitle");
     var body = document.getElementById("panelBody");
     var now = Date.now(), html = "";
     if (name === "leaderboard") {
-      title.textContent = "Leaderboards";
+      title.textContent = "লিডারবোর্ড";
       html = '<p class="panelIntro">তোমার সেরা স্কোরগুলো। লেভেল জিতলে আর বেশি কিল করলে স্কোর বাড়বে।</p>';
       if (!profile.bestScores.length) {
-        html += '<p class="panelIntro">এখনো কোনো স্কোর নেই। <b>PLAY</b> চেপে প্রথম লড়াইটা শেষ করো।</p>';
+        html += '<p class="panelIntro">এখনো কোনো স্কোর নেই। <b>খেলো</b> চেপে প্রথম লড়াইটা শেষ করো।</p>';
       } else {
         profile.bestScores.forEach(function (r, i) {
           html += '<div class="lbRow"><div class="lbRank">' + bn(i + 1) + '</div>' +
@@ -2944,21 +2998,21 @@
         });
       }
     } else if (name === "daily") {
-      title.textContent = "Daily Rewards";
+      title.textContent = "দৈনিক পুরস্কার";
       var ready = now >= profile.dailyAt;
       html = '<div class="claimWrap">' +
         '<svg class="claimIcon" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="32" rx="6" fill="#fff"/><rect x="7" y="10" width="34" height="11" rx="5" fill="#e23b2e"/><rect x="14" y="5" width="5" height="11" rx="2.5" fill="#8a929c"/><rect x="29" y="5" width="5" height="11" rx="2.5" fill="#8a929c"/><path d="M15 31l6 6 12-13" fill="none" stroke="#3fae2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<p class="panelIntro">প্রতিদিনের পুরস্কার: <b>+১৫০ কয়েন</b> আর <b>+৩ জেম</b>।<br>' + timeLeftText(profile.dailyAt - now) + '।</p>' +
         '<button class="buyBtn" data-act="claimDaily" ' + (ready ? "" : "disabled") + '>পুরস্কার নাও</button></div>';
     } else if (name === "crate") {
-      title.textContent = "Supply Crate";
+      title.textContent = "সাপ্লাই ক্রেট";
       var ready2 = now >= profile.crateAt;
       html = '<div class="claimWrap">' +
         '<svg class="claimIcon" viewBox="0 0 48 48"><rect x="7" y="13" width="34" height="29" rx="4" fill="#b9834f"/><rect x="7" y="13" width="34" height="9" fill="#96683a"/><path d="M10 25 L38 39 M38 25 L10 39" stroke="#6e451f" stroke-width="4.4"/><rect x="7" y="13" width="34" height="29" rx="4" fill="none" stroke="#6e451f" stroke-width="3.4"/></svg>' +
         '<p class="panelIntro">সাপ্লাই ক্রেটে থাকে <b>৬০ থেকে ১৪০ কয়েন</b>, মাঝে মাঝে জেমও।<br>' + timeLeftText(profile.crateAt - now) + '।</p>' +
         '<button class="buyBtn" data-act="claimCrate" ' + (ready2 ? "" : "disabled") + '>ক্রেট খোলো</button></div>';
     } else if (name === "spin") {
-      title.textContent = "Spin & Win";
+      title.textContent = "স্পিন ও জয়";
       var labels = "";
       SPIN_PRIZES.forEach(function (pr, i) {
         labels += '<span style="transform:rotate(' + (i * 45 - 67.5) + 'deg) translate(62px,-10px)">' + pr.label + '</span>';
@@ -2970,39 +3024,45 @@
         '<div class="wheelHub">★</div></div>' +
         '<div class="claimWrap"><button class="buyBtn" id="spinBtn" data-act="spin" ' + (spinning ? "disabled" : "") + '>স্পিন করো</button></div>';
     } else if (name === "character") {
-      title.textContent = "Character";
-      html = '<p class="panelIntro">Player · <b>Lv. ' + bn(profileLevel()) + '</b> · মোট XP ' + bn(profile.xp) +
+      title.textContent = "চরিত্র";
+      html = '<p class="panelIntro">খেলোয়াড় · <b>Lv. ' + bn(profileLevel()) + '</b> · মোট XP ' + bn(profile.xp) +
         ' · সেরা স্কোর ' + bn(bestScore) + '<br>পোশাক বেছে নাও, ম্যাপ অনুযায়ী বদলাতেও পারো।</p>';
       Object.keys(OUTFITS).forEach(function (k) { html += outfitRow(k); });
     } else if (name === "customize") {
-      title.textContent = "Customize";
+      title.textContent = "সাজসজ্জা";
       html = '<p class="panelIntro">পোশাকের রঙ বদলাও। কেনা পোশাক শপ থেকেও কিনতে পারবে, তোমার আছে <b>' + bn(profile.coins) + ' কয়েন</b> আর <b>' + bn(profile.gems) + ' জেম</b>।</p>';
       Object.keys(OUTFITS).forEach(function (k) { html += outfitRow(k); });
     } else if (name === "weapons") {
-      title.textContent = "Weapons";
+      title.textContent = "অস্ত্র";
       html = '<p class="panelIntro">কোন অস্ত্র হাতে নিয়ে লড়াই শুরু করবে বেছে নাও। শত্রু মরলে তার অস্ত্র মাটি থেকে তুলতেও পারবে।</p>';
       Object.keys(WEAPONS).forEach(function (k) { html += weaponRow(k); });
     } else if (name === "shop") {
-      title.textContent = "Shop";
+      title.textContent = "দোকান";
       html = '<p class="panelIntro">তোমার আছে <b>' + bn(profile.coins) + ' কয়েন</b> আর <b>' + bn(profile.gems) + ' জেম</b>। কয়েন আসে কিল, লেভেল জয়, ক্রেট আর স্পিন থেকে।</p>';
-      Object.keys(WEAPON_PRICES).forEach(function (k) { if (!profile.ownedWeapons[k]) html += weaponRow(k); });
+      Object.keys(WEAPON_PRICES).forEach(function (k) { if (!profile.ownedঅস্ত্র[k]) html += weaponRow(k); });
       Object.keys(OUTFITS).forEach(function (k) { if (!profile.ownedOutfits[k]) html += outfitRow(k); });
       if (html.indexOf("shopRow") < 0) html += '<p class="panelIntro">সব কেনা হয়ে গেছে, কমান্ডো। এখন শুধু লড়াই বাকি।</p>';
     } else if (name === "settings") {
-      title.textContent = "Settings";
+      title.textContent = "সেটিংস";
       html = '<p class="panelIntro"><b>কম্পিউটারে</b> A D চলা, W জেটপ্যাক, মাউসে তাক ও গুলি, R রিলোড, G গ্রেনেড, Q অস্ত্র, F ঘুষি।<br>' +
         '<b>মোবাইলে</b> ফোন ল্যান্ডস্কেপে ঘুরিয়ে বাঁয়ের জয়স্টিকে চলা ও ওড়া, ডানের জয়স্টিকে তাক আর গুলি।</p>' +
         '<div class="shopRow"><div class="grow"><div class="itemName">শব্দ</div><div class="itemSub">' + (muted ? "এখন বন্ধ আছে" : "এখন চালু আছে") + '</div></div>' +
         '<button class="buyBtn" data-act="toggleSound">' + (muted ? "চালু করো" : "বন্ধ করো") + '</button></div>' +
+        '<div class="shopRow"><div class="grow"><div class="itemName">জয়স্টিকের আকার</div><div class="itemSub">ছোট থেকে বড়</div></div>' +
+        '<input class="settingRange" type="range" min="80" max="130" value="' + Math.round(uiSettings.stickScale*100) + '" data-setting="stickScale"></div>' +
+        '<div class="shopRow"><div class="grow"><div class="itemName">বোতামের স্বচ্ছতা</div><div class="itemSub">খেলার দৃশ্য কতটা দেখা যাবে</div></div>' +
+        '<input class="settingRange" type="range" min="45" max="100" value="' + Math.round(uiSettings.touchOpacity*100) + '" data-setting="touchOpacity"></div>' +
+        '<div class="shopRow"><div class="grow"><div class="itemName">কন্ট্রোলের উচ্চতা</div><div class="itemSub">নিচ থেকে কতটা ওপরে থাকবে</div></div>' +
+        '<input class="settingRange" type="range" min="0" max="70" value="' + uiSettings.touchLift + '" data-setting="touchLift"></div>' +
         '<div class="shopRow"><div class="grow"><div class="itemName">প্রোফাইল রিসেট</div><div class="itemSub">কয়েন, জেম, কেনা জিনিস আর স্কোর মুছে যাবে</div></div>' +
         '<button class="buyBtn" data-act="resetProfile">রিসেট</button></div>';
     }
     body.innerHTML = html;
-    document.getElementById("homePanel").classList.add("open");
+    document.getElementById("homeপ্যানেল").classList.add("open");
     updateHomeUI();
   }
-  function refreshPanel() { if (currentPanel) openPanel(currentPanel); }
-  function handlePanelAct(act, arg) {
+  function refreshপ্যানেল() { if (currentপ্যানেল) openপ্যানেল(currentপ্যানেল); }
+  function handleপ্যানেলAct(act, arg) {
     var now = Date.now();
     if (act === "claimDaily") {
       if (now < profile.dailyAt) return;
@@ -3010,7 +3070,7 @@
       earn(150, 3, 30);
       toast("+১৫০ কয়েন, +৩ জেম পেয়েছো");
       tone(880, 0.14, "square", 0.12);
-      refreshPanel();
+      refreshপ্যানেল();
     } else if (act === "claimCrate") {
       if (now < profile.crateAt) return;
       profile.crateAt = now + 10 * 60 * 1000;
@@ -3018,7 +3078,7 @@
       earn(coins, gems, 15);
       toast("ক্রেটে +" + bn(coins) + " কয়েন" + (gems ? ", +" + bn(gems) + " জেম" : ""));
       tone(880, 0.14, "square", 0.12);
-      refreshPanel();
+      refreshপ্যানেল();
     } else if (act === "spin") {
       if (spinning) return;
       if (!profile.spinFree && profile.coins < 50) { toast("স্পিন করতে ৫০ কয়েন লাগবে, খেলে অর্জন করো"); return; }
@@ -3040,13 +3100,13 @@
         earn(pr.coins || 0, pr.gems || 0, 10);
         toast(pr.coins ? "জিতেছো +" + bn(pr.coins) + " কয়েন" : "জিতেছো +" + bn(pr.gems) + " জেম");
         tone(1175, 0.18, "square", 0.13);
-        if (currentPanel === "spin") refreshPanel();
+        if (currentপ্যানেল === "spin") refreshপ্যানেল();
       }, 4600);
     } else if (act === "outfit") {
       profile.outfit = arg;
       applyOutfit();
       toast("পোশাক বদলে গেছে: " + OUTFITS[arg].name);
-      refreshPanel();
+      refreshপ্যানেল();
     } else if (act === "buyOutfit") {
       var o = OUTFITS[arg];
       if (o.priceGems) {
@@ -3062,29 +3122,29 @@
       updateHomeUI();
       toast("কিনেছো: " + o.name);
       tone(880, 0.14, "square", 0.12);
-      refreshPanel();
+      refreshপ্যানেল();
     } else if (act === "startWeapon") {
       profile.startWeapon = arg;
       toast("শুরুর অস্ত্র: " + WEAPONS[arg].name);
-      refreshPanel();
+      refreshপ্যানেল();
     } else if (act === "buyWeapon") {
       var price = WEAPON_PRICES[arg];
       if (profile.coins < price) { toast("কয়েন কম আছে, খেলে অর্জন করো"); return; }
       profile.coins -= price;
-      profile.ownedWeapons[arg] = true;
+      profile.ownedঅস্ত্র[arg] = true;
       profile.startWeapon = arg;
       updateHomeUI();
       toast("কিনেছো: " + WEAPONS[arg].name);
       tone(880, 0.14, "square", 0.12);
-      refreshPanel();
+      refreshপ্যানেল();
     } else if (act === "toggleSound") {
       ensureAudio();
       setMuted(!muted);
-      refreshPanel();
+      refreshপ্যানেল();
     } else if (act === "resetProfile") {
       profile = {
         coins: 250, gems: 10, xp: 0,
-        ownedWeapons: { pistol: true, rifle: true }, startWeapon: "rifle",
+        ownedঅস্ত্র: { pistol: true, rifle: true }, startWeapon: "rifle",
         outfit: "auto", ownedOutfits: { auto: true, green: true },
         bestScores: [], dailyAt: 0, crateAt: 0, spinFree: true
       };
@@ -3094,7 +3154,7 @@
       buildLevelGrid();
       updateHomeUI();
       toast("প্রোফাইল রিসেট হয়ে গেছে");
-      refreshPanel();
+      refreshপ্যানেল();
     }
   }
   document.getElementById("panelBody").addEventListener("click", function (e) {
@@ -3102,7 +3162,7 @@
     while (el && el !== this && !(el.getAttribute && el.getAttribute("data-act"))) el = el.parentNode;
     if (el && el.getAttribute && el.getAttribute("data-act") && !el.disabled) {
       ensureAudio();
-      handlePanelAct(el.getAttribute("data-act"), el.getAttribute("data-arg"));
+      handleপ্যানেলAct(el.getAttribute("data-act"), el.getAttribute("data-arg"));
     }
   });
   bindButton("pauseBtn", function () { ensureAudio(); pauseGame(); });
@@ -4089,7 +4149,7 @@
     // shadow
     ctx.fillStyle = "rgba(0,0,0,.24)";
     ctx.beginPath(); ctx.ellipse(cx, feet + 3, 19, 5, 0, 0, 7); ctx.fill();
-    if (e.isPlayer && (e.shield > 0 || timeNow < (e.graceUntil || 0))) {
+    if (e.isখেলোয়াড় && (e.shield > 0 || timeNow < (e.graceUntil || 0))) {
       ctx.strokeStyle = "rgba(53,182,255," + (0.35 + Math.sin(timeNow * 5) * 0.14) + ")";
       ctx.lineWidth = 2.6;
       ctx.beginPath(); ctx.arc(cx, e.y + 29, 40, 0, 7); ctx.stroke();
@@ -4223,14 +4283,14 @@
     ctx.restore();
 
     // name and health
-    if (!e.isPlayer || state === "menu") {
+    if (!e.isখেলোয়াড় || state === "menu") {
       ctx.font = "700 12px Rajdhani, sans-serif"; ctx.textAlign = "center";
       ctx.fillStyle = "rgba(6,16,26,.55)";
       var nw = ctx.measureText(e.name).width + 12;
       rr(cx - nw / 2, e.y - 34, nw, 16, 7); ctx.fill();
-      ctx.fillStyle = e.isPlayer ? "#8bf25e" : e.team === "blue" ? "#8fd0ff" : "#ffd9d2";
+      ctx.fillStyle = e.isখেলোয়াড় ? "#8bf25e" : e.team === "blue" ? "#8fd0ff" : "#ffd9d2";
       ctx.fillText(e.name, cx, e.y - 22);
-      if (!e.isPlayer) {
+      if (!e.isখেলোয়াড়) {
         ctx.fillStyle = "rgba(6,16,26,.6)"; rr(cx - 24, e.y - 15, 48, 6.5, 3); ctx.fill();
         var pct = clamp(e.hp / e.maxHp, 0, 1);
         ctx.fillStyle = pct > 0.45 ? "#57c93a" : pct > 0.22 ? "#ffb03a" : "#ff5d4d";
@@ -4471,7 +4531,7 @@
     } else if (state === "playing" || state === "over") {
       if (state === "playing") {
         matchTime += dt; updateTimer(false);
-        updatePlayer(dt);
+        updateখেলোয়াড়(dt);
         // gentle health regen after a few seconds without taking a hit
         if (!player.dead && player.hp < player.maxHp && timeNow - lastHurtAt > 6) {
           player.hp = Math.min(player.maxHp, player.hp + 5 * dt);
@@ -4541,7 +4601,111 @@
   updateHomeUI();
   cam.x = WORLD_W / 2 - viewW / scale / 2;
   cam.y = clamp(700 - viewH / scale / 2, -40, WORLD_H);
-  requestAnimationFrame(frame);
+  
+  /* ---------------- Phase 1: save, touch settings, minimap, splash ---------------- */
+  var uiSettings = { stickScale: 1, touchOpacity: .92, touchLift: 0 };
+  function saveAll() {
+    try {
+      localStorage.setItem("miniStrikeSaveV1", JSON.stringify({
+        profile: profile, bestScore: bestScore, completedLevels: completedLevels,
+        selectedMode: selectedMode, selectedLevel: selectedLevel, uiSettings: uiSettings, muted: muted
+      }));
+    } catch (e) {}
+  }
+  function loadAll() {
+    try {
+      var raw = localStorage.getItem("miniStrikeSaveV1");
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d.profile) profile = Object.assign(profile, d.profile);
+      if (typeof d.bestScore === "number") bestScore = d.bestScore;
+      if (d.completedLevels) completedLevels = d.completedLevels;
+      if (d.selectedMode && MODES[d.selectedMode]) selectedMode = d.selectedMode;
+      if (d.selectedLevel) selectedLevel = Math.min(Math.max(1, d.selectedLevel), LEVELS.length);
+      if (d.uiSettings) uiSettings = Object.assign(uiSettings, d.uiSettings);
+      if (typeof d.muted === "boolean" && d.muted !== muted) setMuted(d.muted);
+    } catch (e) {}
+  }
+  function applyUiSettings() {
+    var r = document.documentElement.style;
+    r.setProperty("--stick-scale", uiSettings.stickScale);
+    r.setProperty("--touch-opacity", uiSettings.touchOpacity);
+    r.setProperty("--touch-lift", uiSettings.touchLift + "px");
+  }
+  document.getElementById("panelBody").addEventListener("input", function (e) {
+    var key = e.target.getAttribute && e.target.getAttribute("data-setting");
+    if (!key) return;
+    var v = parseFloat(e.target.value);
+    if (key === "touchLift") uiSettings.touchLift = v;
+    else uiSettings[key] = v / 100;
+    applyUiSettings(); saveAll();
+  });
+  var _earn = earn; earn = function (c, g, x) { _earn(c, g, x); saveAll(); };
+  var _updateHomeUI = updateHomeUI;
+  updateHomeUI = function () {
+    _updateHomeUI();
+    document.querySelectorAll(".mapChip").forEach(function (chip) {
+      chip.classList.toggle("selected", chip.getAttribute("data-map") === themeForLevel(selectedLevel));
+    });
+  };
+  document.querySelectorAll(".mapChip").forEach(function (chip) {
+    bindEl(chip, function () {
+      ensureAudio();
+      var map = chip.getAttribute("data-map");
+      for (var i = 1; i <= LEVELS.length; i++) if (themeForLevel(i) === map) { selectedLevel = i; break; }
+      setTheme(map); applyOutfit(); buildLevelGrid(); updateHomeUI(); saveAll();
+      toast("ম্যাপ: " + THEMES[map].label + " · লেভেল " + bn(selectedLevel));
+    });
+  });
+  var minimapCtx = null, minimapTick = 0;
+  function drawMinimap() {
+    var mm = document.getElementById("minimap");
+    if (!mm || !player) return;
+    if (!minimapCtx) minimapCtx = mm.getContext("2d");
+    var g = minimapCtx, W = mm.width, H = mm.height;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "rgba(255,255,255,.08)";
+    platforms.forEach(function (pl) {
+      if (pl.dead) return;
+      g.fillRect(pl.x / WORLD_W * W, pl.y / WORLD_H * H, Math.max(2, pl.w / WORLD_W * W), Math.max(1.5, pl.h / WORLD_H * H));
+    });
+    function dot(e, color, r) {
+      if (!e || e.dead) return;
+      g.fillStyle = color; g.beginPath();
+      g.arc((e.x + 14) / WORLD_W * W, (e.y + 29) / WORLD_H * H, r, 0, 7); g.fill();
+    }
+    allies.forEach(function (e) { dot(e, "#35b6ff", 3); });
+    enemies.forEach(function (e) { dot(e, "#ff5d4d", 3); });
+    dot(player, "#43d95f", 4);
+    g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 1;
+    g.strokeRect(cam.x / WORLD_W * W, cam.y / WORLD_H * H, (viewW / scale) / WORLD_W * W, (viewH / scale) / WORLD_H * H);
+  }
+  var _frame = frame;
+  frame = function (ts) {
+    _frame(ts);
+    if ((state === "playing" || state === "paused") && (++minimapTick % 4 === 0)) drawMinimap();
+  };
+  loadAll(); applyUiSettings(); applyOutfit(); buildLevelGrid(); updateHomeUI();
+  (function splash() {
+    var fill = document.getElementById("splashFill"), step = document.getElementById("splashStep"), box = document.getElementById("splash");
+    var steps = ["সেভ করা তথ্য পড়া হচ্ছে", "ফন্ট প্রস্তুত হচ্ছে", "মেনু সাজানো হচ্ছে", "প্রস্তুত"];
+    var i = 0;
+    function next() {
+      if (i < steps.length) {
+        step.textContent = steps[i];
+        fill.style.width = Math.round((i + 1) / steps.length * 100) + "%";
+        i++; setTimeout(next, i === 2 && document.fonts ? 60 : 170);
+        if (i === 2 && document.fonts && document.fonts.ready) document.fonts.ready.then(function () {});
+      } else {
+        setTimeout(function () { box.classList.add("done"); setTimeout(function () { box.remove(); }, 500); }, 160);
+      }
+    }
+    next();
+  })();
+  setInterval(saveAll, 4000);
+  addEventListener("beforeunload", saveAll);
+
+requestAnimationFrame(frame);
 })();
 </script>
 
@@ -4562,7 +4726,7 @@
     #pwaInstallBtn:active { transform: rotate(90deg) scale(.97); }
   }
 </style>
-<button id="pwaInstallBtn" type="button">⬇ Install app</button>
+<button id="pwaInstallBtn" type="button">অ্যাপ ইনস্টল</button>
 <script>
 (function () {
   // Service worker registration (offline cache)

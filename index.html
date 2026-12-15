@@ -220,6 +220,30 @@
     color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 34px rgba(255,190,40,.45); line-height: 1;
   }
   #bannerSub { font-size: clamp(15px, 3vh, 20px); font-weight: 600; color: #ffe9a8; text-shadow: 0 2px 6px rgba(0,0,0,.6); margin-top: 4px; }
+  /* Level 1 tutorial: objective pill, ready countdown, gentle hints */
+  #l1Objective {
+    position: absolute; top: calc(118px + var(--pad-t)); left: 50%; transform: translateX(-50%);
+    display: none; white-space: nowrap; pointer-events: none;
+    background: rgba(8,20,32,.72); border: 1px solid rgba(255,157,46,.65); border-radius: 999px;
+    color: #fff; font-size: 14px; font-weight: 700; padding: 5px 16px;
+  }
+  #l1Objective b { color: #ffb03a; }
+  #l1Countdown {
+    position: absolute; top: 40%; left: 50%; transform: translate(-50%,-50%);
+    display: none; pointer-events: none; text-align: center;
+    font-family: Rajdhani, 'Hind Siliguri', sans-serif; font-weight: 700;
+    font-size: clamp(54px, 14vh, 92px); line-height: 1; color: #fff;
+    text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 0 40px rgba(255,157,46,.55);
+  }
+  #l1Hint {
+    position: absolute; left: 50%; transform: translate(-50%, 8px); bottom: calc(52px + var(--pad-b));
+    display: none; max-width: 86%; text-align: center; pointer-events: none;
+    background: rgba(8,20,32,.82); border: 1px solid rgba(139,242,94,.55); border-radius: 12px;
+    color: #eaffea; font-size: 15px; font-weight: 700; line-height: 1.45; padding: 8px 18px;
+    opacity: 0; transition: opacity .3s, transform .3s;
+  }
+  #l1Hint.show { display: block; opacity: 1; transform: translate(-50%, 0); }
+  body.touch #l1Hint { bottom: calc(178px + var(--pad-b)); }
 
   /* ---------- Touch controls: fixed sticks, Mini Militia layout ---------- */
   .touchUI { display: none; }
@@ -818,6 +842,10 @@
   .levelBtn.done::after { content: none; }
   .levelBtn.selected { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
   .levelBtn.endless { grid-column: span 5; min-height: 52px; background: rgba(255,194,28,.12); border-color: rgba(255,194,28,.5); }
+  .levelBtn.locked { opacity: .55; cursor: not-allowed; filter: grayscale(.5); }
+  .levelBtn.locked:active { transform: none; }
+  .levelBtn .lvLock { position: absolute; top: 6px; right: 7px; width: 16px; height: 16px; fill: #ffd94d; }
+  .levelBtn.endless .lvLock { position: static; display: inline-block; vertical-align: -3px; margin-left: 8px; }
   .levelBtn.endless .lvNum { font-size: 20px; display: inline; }
   .levelBtn.endless .lvMeta { display: inline; margin-left: 8px; font-size: 13px; }
   .statBox { border-radius: 12px; }
@@ -1001,6 +1029,9 @@
     </div>
 
     <div id="banner"><div id="bannerTitle">লেভেল 1</div><div id="bannerSub"></div></div>
+    <div id="l1Objective"></div>
+    <div id="l1Countdown"></div>
+    <div id="l1Hint" role="status"></div>
   </div>
 
   <div class="stickZone touchUI" id="zoneL"></div>
@@ -1290,7 +1321,7 @@
         <h2>লেভেল বেছে নাও</h2>
         <button class="panelClose" id="levelsClose" aria-label="বন্ধ করো">✕</button>
       </div>
-      <p class="panelIntro">সব লেভেলই খোলা আছে। লেভেলে চাপ দিলেই খেলা শুরু হবে। জঙ্গল, ভাঙা শহর, মরুভূমি আর বরফ, প্রতিটা লেভেলের ম্যাপ আলাদা।</p>
+      <p class="panelIntro">আপাতত শুধু লেভেল ১ খোলা আছে, যত্নে বানানো হচ্ছে একটা একটা করে। বাকি লেভেল শীঘ্রই আসছে।</p>
       <div class="levelGrid" id="levelGrid"></div>
       <p class="levelNote"><b>লেভেল ১ সহজ:</b> মাত্র ৩ জন শত্রু, একজন করে দূর থেকে আসবে, আর শুরুতে শিল্ড পাবে। প্রস্তুত হওয়ার সময়ও পাবে, কেউ হুট করে মেরে দেবে না।</p>
       <div class="howto">
@@ -1631,8 +1662,11 @@
      Difficulty ramps gently: level 1 sends one slow, weak enemy at a time
      from far away, after a ready pause, and the player starts shielded.
      Later levels add numbers, speed, aim and heavier weapons. */
+  /* Levels open one by one as Mu approves them: raise this number to
+     unlock the next level (endless opens when it passes the last level). */
+  var UNLOCKED_LEVELS = 1;
   var লেভেলS = [
-    { name: "প্রথম লড়াই",   count: 3,  maxAlive: 1, hp: 42,  dmg: 0.30, speed: 188, aimErr: 0.24,  range: 600, reaction: 2.2, burst: 2, pause: [2.3, 3.1], fireMul: 2.0, firstDelay: 3.0, spawnEvery: 2.6, shield: 50, weapons: ["rifle"], hint: "একজন করে আসবে, ভয় নেই" },
+    { name: "প্রথম লড়াই",   count: 3,  maxAlive: 1, hp: 36,  dmg: 0.22, speed: 165, aimErr: 0.30,  range: 520, reaction: 2.8, burst: 2, pause: [2.8, 3.6], fireMul: 2.4, firstDelay: 3.0, spawnEvery: 3.0, shield: 50, weapons: ["rifle"], hint: "একজন করে আসবে, ভয় নেই" },
     { name: "জঙ্গলের পথ",    count: 4,  maxAlive: 1, hp: 50,  dmg: 0.36, speed: 198, aimErr: 0.21,  range: 650, reaction: 1.9, burst: 3, pause: [2.0, 2.8], fireMul: 1.85, firstDelay: 2.8, spawnEvery: 2.4, shield: 40, weapons: ["rifle", "rifle", "smg"], hint: "জেটপ্যাকে ওপরে উঠে সুবিধা নাও" },
     { name: "ভাঙা শহর",    count: 5,  maxAlive: 2, hp: 58,  dmg: 0.42, speed: 208, aimErr: 0.18,  range: 700, reaction: 1.6, burst: 3, pause: [1.8, 2.5], fireMul: 1.7, firstDelay: 2.6, spawnEvery: 2.2, shield: 35, weapons: ["rifle", "smg", "rifle", "rifle", "rocket"], hint: "মিসাইলধারীকে মারলে লঞ্চারটা তোমার" },
     { name: "মরুভূমির ঘাঁটি",  count: 6,  maxAlive: 2, hp: 66,  dmg: 0.48, speed: 216, aimErr: 0.16,  range: 730, reaction: 1.4, burst: 4, pause: [1.6, 2.3], fireMul: 1.6, firstDelay: 2.5, spawnEvery: 2.1, shield: 30, weapons: ["rifle", "smg", "shotgun", "rifle", "rocket"], hint: "শটগানওয়ালা থেকে দূরত্ব রাখো" },
@@ -1668,6 +1702,97 @@
   var spawnQueue = 0, spawnTimer = 0, waveState = "fighting", waveTimer = 0, pickupTimer = 6;
   var hurtFlash = 0, lastHurtAt = -99, grenadeCount = 3, grenadeCd = 0, playerDeaths = 0;
 
+  /* ---------------- Level 1: hand tuned first experience ----------------
+     One gentle tutorial level: safe centre spawn, readable jungle decks,
+     three weak enemies one at a time with a warning marker before each,
+     and small Bangla hints that appear once at the right moment. */
+  var l1 = null;
+  var L1_SPAWNS = [{ x: 1980, y: 990 }, { x: 420, y: 990 }, { x: 1940, y: 580 }];
+  function buildLevel1Map() {
+    platforms = [
+      plat(-200, 1060, WORLD_W + 400, 220, "ground"),
+      plat(110, 812, 190, 248, "building"),
+      plat(2100, 812, 190, 248, "building"),
+      plat(900, 752, 600, 18, "metal", true),
+      plat(560, 892, 320, 18, "metal", true),
+      plat(1520, 892, 320, 18, "metal", true),
+      plat(1020, 572, 360, 18, "metal", true),
+      plat(300, 652, 320, 18, "metal", true),
+      plat(1780, 652, 320, 18, "metal", true),
+      plat(382, 996, 64, 64, "crate"), plat(446, 996, 64, 64, "crate"), plat(414, 932, 64, 64, "crate"),
+      plat(1890, 996, 64, 64, "crate"), plat(1954, 996, 64, 64, "crate"), plat(1922, 932, 64, 64, "crate"),
+      plat(730, 1026, 118, 34, "sandbag"), plat(1552, 1026, 118, 34, "sandbag"),
+      plat(1162, 872, 76, 188, "stone")
+    ];
+    barrels = [
+      { x: 560, y: 1060, hp: 22, dead: false },
+      { x: 1840, y: 1060, hp: 22, dead: false }
+    ];
+  }
+  function l1Touch() {
+    return document.body.classList.contains("touch") ||
+      (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  }
+  function showL1Hint(key, text) {
+    if (!l1 || l1.shown[key]) return;
+    if (l1.hintUntil > timeNow && key !== "shoot") return; /* one hint at a time */
+    l1.shown[key] = true;
+    var el = document.getElementById("l1Hint");
+    el.textContent = text;
+    el.classList.add("show");
+    l1.hintUntil = timeNow + 4.6;
+  }
+  function hideL1UI() {
+    ["l1Objective", "l1Countdown", "l1Hint"].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.style.display = "none";
+      el.classList.remove("show");
+    });
+  }
+  function startL1() {
+    l1 = {
+      startedAt: timeNow, shown: {}, hintUntil: 0, pending: null, spawned: 0,
+      moved: false, shot: false, flew: false, threw: false, startX: player.x
+    };
+    document.getElementById("l1Objective").style.display = "none"; /* appears after the banner */
+  }
+  function l1NextSpawnSpot() {
+    var spot = L1_SPAWNS[Math.min(l1.spawned, L1_SPAWNS.length - 1)];
+    /* Never unfair: if the player wandered near the planned spot, mirror it. */
+    if (Math.abs(spot.x - (player.x + 14)) < 620) spot = { x: WORLD_W - spot.x, y: spot.y };
+    return spot;
+  }
+  function updateL1(dt) {
+    if (!l1 || wave !== 1 || state !== "playing") return;
+    var obj = document.getElementById("l1Objective");
+    if (timeNow - l1.startedAt > 3.1 && obj.style.display === "none") obj.style.display = "block";
+    var left = enemies.length + spawnQueue + (l1.pending ? 0 : 0);
+    var objText = "লক্ষ্য: ৩ জন শত্রুকে হারাও · বাকি " + bn(left) + " জন";
+    if (obj.textContent !== objText) obj.textContent = objText;
+    var cd = document.getElementById("l1Countdown");
+    if (l1.spawned === 0 && spawnTimer > 0) {
+      cd.style.display = "block";
+      cd.textContent = bn(Math.ceil(spawnTimer));
+    } else if (cd.style.display !== "none" && timeNow - l1.startedAt < 4.2) {
+      cd.textContent = "শুরু!";
+      if (timeNow - l1.startedAt > 3.7) cd.style.display = "none";
+    } else cd.style.display = "none";
+    if (l1.hintUntil && timeNow > l1.hintUntil) {
+      document.getElementById("l1Hint").classList.remove("show");
+      l1.hintUntil = 0;
+    }
+    if (Math.abs(player.x - l1.startX) > 90) l1.moved = true;
+    if (shotsFired > 0) l1.shot = true;
+    if (player.thrusting || player.vy < -330) l1.flew = true;
+    if (grenades.length > 0) l1.threw = true;
+    var t = timeNow - l1.startedAt;
+    if (t > 3.2 && !l1.moved) showL1Hint("move", l1Touch() ? "বাঁয়ের জয়স্টিক ঠেলে চলো" : "A আর D চেপে চলো");
+    if (l1.spawned >= 1 && !l1.shot) showL1Hint("shoot", l1Touch() ? "ডানের জয়স্টিক শত্রুর দিকে ঠেললেই গুলি চলবে" : "মাউসে তাক করো, ক্লিক ধরে গুলি করো");
+    if (kills >= 1 && !l1.shown.pickup) showL1Hint("pickup", "শত্রুর অস্ত্র মাটিতে পড়ে আছে, ওপর দিয়ে হাঁটলেই তুলতে পারবে");
+    if (kills >= 1 && l1.shown.pickup && !l1.flew && t > 14) showL1Hint("fly", l1Touch() ? "জয়স্টিক ওপরে ঠেলো বা জেটপ্যাক বোতাম ধরো, ওপরে এসএমজি আছে" : "W বা Space ধরে জেটপ্যাকে ওড়ো, ওপরে এসএমজি আছে");
+    if (l1.spawned >= 2 && !l1.threw && t > 24) showL1Hint("grenade", l1Touch() ? "গ্রেনেড বোতামে চাপ দিলে গ্রেনেড ছোড়া যাবে" : "G চাপলে গ্রেনেড ছোড়া যাবে");
+  }
+
   function resetGame(menuDemo, startLevelNum) {
     buildMap();
     nameIdx = randi(0, BOT_NAMES.length - 1);
@@ -1701,11 +1826,19 @@
       spawnPickupAt(PICKUP_POINTS[1], "weapon", "rocket");
     } else {
       startLevel(wave);
-      spawnPickupAt(PICKUP_POINTS[7], "weapon", "rocket"); /* a missile launcher waits up top every run */
-      spawnPickupAt(PICKUP_POINTS[0], "health");
-      spawnPickupAt(PICKUP_POINTS[1], "health");
-      spawnPickupAt(PICKUP_POINTS[2], "shield");
-      if (wave <= 2) spawnPickupAt(PICKUP_POINTS[4], "health");
+      if (wave === 1) {
+        pickups = [];
+        spawnPickupAt({ x: 720, y: 892 }, "health");
+        spawnPickupAt({ x: 1680, y: 892 }, "ammo");
+        spawnPickupAt({ x: 1200, y: 572 }, "weapon", "smg");
+        spawnPickupAt({ x: 1420, y: 752 }, "grenade");
+      } else {
+        spawnPickupAt(PICKUP_POINTS[7], "weapon", "rocket"); /* a missile launcher waits up top every run */
+        spawnPickupAt(PICKUP_POINTS[0], "health");
+        spawnPickupAt(PICKUP_POINTS[1], "health");
+        spawnPickupAt(PICKUP_POINTS[2], "shield");
+        if (wave === 2) spawnPickupAt(PICKUP_POINTS[4], "health");
+      }
     }
     updateHUD(true);
   }
@@ -1726,6 +1859,7 @@
     return a;
   }
   function effectiveMaxAlive(cfg) {
+    if (wave === 1) return 1;
     if (gameMode === "dm") return Math.max(4, cfg.maxAlive);
     if (gameMode === "tdm" || gameMode === "survival") return cfg.maxAlive + 1;
     return cfg.maxAlive;
@@ -1736,16 +1870,17 @@
     gameMode = selectedMode;
     var cfg = levelConfig(n);
     setTheme(themeForLevel(n));
-    spawnQueue = cfg.count + (gameMode === "tdm" ? 2 : gameMode === "dm" ? 4 : gameMode === "ctf" ? 2 : 0);
+    if (n === 1) buildLevel1Map(); else buildMap();
+    spawnQueue = n === 1 ? 3 : cfg.count + (gameMode === "tdm" ? 2 : gameMode === "dm" ? 4 : gameMode === "ctf" ? 2 : 0);
     spawnTimer = cfg.firstDelay;
     waveState = "fighting";
     enemies = []; allies = []; allyRespawnAt = []; bullets = []; grenades = [];
     botKills = 0; survivalTier = 0; ctf = { captures: 0, carrying: false };
-    if (gameMode === "tdm") {
+    if (gameMode === "tdm" && n !== 1) {
       spawnAlly(1035, 752, "rifle", "RAFI");
       spawnAlly(1365, 752, "smg", "TANVIR");
     }
-    buildMapBarrelsOnly();
+    if (n !== 1) buildMapBarrelsOnly();
     /* Safe start every level: centre platform, full health, a shield, and
        a ready pause before the first enemy even appears. */
     player.x = 1200 - 14; player.y = 752 - 58; player.vx = 0; player.vy = 0;
@@ -1755,7 +1890,13 @@
     player.grenades = Math.max(player.grenades, 3);
     if (player.guns && player.guns.rifle) player.guns.rifle.reserve = Math.max(player.guns.rifle.reserve, 90);
     lastHurtAt = timeNow;
-    showBanner("লেভেল " + n, cfg.name + " · " + MODES[gameMode].objective, 3400);
+    if (n === 1) {
+      startL1();
+      showBanner("লেভেল ১", "প্রথম লড়াই · লক্ষ্য: ৩ জন শত্রুকে হারাও", 2800);
+    } else {
+      l1 = null; hideL1UI();
+      showBanner("লেভেল " + n, cfg.name + " · " + MODES[gameMode].objective, 3400);
+    }
     updateHomeUI();
     updateHUD(true);
   }
@@ -1768,7 +1909,7 @@
     platforms.forEach(function (p) { if (p.type === "crate") { p.dead = false; p.hp = 55; } });
   }
 
-  function spawnEnemy() {
+  function spawnEnemy(forcedSpot) {
     var cfg = levelConfig(wave + (gameMode === "survival" ? survivalTier : 0));
     /* Always spawn far from the player, never on top of them: pick from the
        farthest spawn points so the player sees them coming. */
@@ -1779,7 +1920,7 @@
       var d2 = dist2(pt.x, pt.y, player.x, player.y);
       return d2 > 650 * 650 && d2 < 1020 * 1020;
     });
-    var spot = far.length ? pick(far) : sorted[0];
+    var spot = forcedSpot || (far.length ? pick(far) : sorted[0]);
     var e = makeSoldier(spot.x, spot.y, false, randi(1, 6));
     e.maxHp = cfg.hp;
     e.hp = e.maxHp;
@@ -1795,6 +1936,7 @@
     e.weapon = pick(cfg.weapons);
     e.team = gameMode === "dm" ? "ffa" : "red";
     enemies.push(e);
+    if (wave === 1 && l1) l1.spawned++;
     spawnParticles(spot.x, spot.y - 30, 14, "#bfe6ff", 130, 0.45, 3);
     if (e.weapon === "rocket") addFloater(spot.x, spot.y - 80, "মিসাইলধারী!", "#ff5d4d", true);
     else addFloater(spot.x, spot.y - 76, "!", "#ff5d4d", true);
@@ -2256,6 +2398,7 @@
     setTimeout(function () {
       if (state !== "playing") return;
       state = "over";
+      hideL1UI();
       document.body.className = document.body.className.replace(/\bplaying\b/g, "").trim();
       if (score > bestScore) bestScore = score;
       document.getElementById("stScore").textContent = score;
@@ -2790,6 +2933,7 @@
   }
   function completeLevel() {
     waveState = "cleared";
+    hideL1UI();
     var bonus = 100 + wave * 75 + Math.round(player.hp);
     score += bonus;
     var coinReward = 80 + wave * 20;
@@ -2819,6 +2963,7 @@
     document.getElementById("lvHp").textContent = bn(player.hp);
     document.getElementById("lvBonus").textContent = bn(bonus);
     document.getElementById("nextLevelLabel").textContent =
+      wave + 1 > UNLOCKED_LEVELS ? "পরের লেভেল শীঘ্রই আসছে" :
       wave >= লেভেলS.length ? "অসীম মোডে যাও" : "লেভেল " + bn(wave + 1) + " খেলো";
     buildLevelGrid();
     setTimeout(function () {
@@ -2828,6 +2973,7 @@
   }
   function nextLevel() {
     if (state !== "cleared") return;
+    if (wave + 1 > UNLOCKED_LEVELS) { toast("পরের লেভেল শীঘ্রই আসছে"); return; }
     ensureAudio();
     document.getElementById("levelOverlay").classList.remove("open");
     player.grenades = Math.min(6, player.grenades + 1);
@@ -2841,6 +2987,7 @@
     state = "playing";
     setBodyState();
   }
+  var LOCK_SVG = '<svg class="lvLock" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14z"/></svg>';
   function buildLevelGrid() {
     var grid = document.getElementById("levelGrid");
     if (!grid) return;
@@ -2848,24 +2995,37 @@
     লেভেলS.forEach(function (cfg, idx) {
       var n = idx + 1;
       var btn = document.createElement("button");
-      btn.className = "levelBtn" + (n >= 8 ? " hard" : n >= 4 ? " mid" : "") + (completedLevels[n] ? " done" : "") + (n === selectedLevel ? " selected" : "");
-      btn.setAttribute("aria-label", "লেভেল " + bn(n) + ", " + cfg.name + ", শত্রু " + bn(cfg.count) + " জন");
+      var locked = n > UNLOCKED_LEVELS;
+      btn.className = "levelBtn" + (n >= 8 ? " hard" : n >= 4 ? " mid" : "") + (completedLevels[n] ? " done" : "") + (n === selectedLevel && !locked ? " selected" : "") + (locked ? " locked" : "");
+      btn.setAttribute("aria-label", locked ? "লেভেল " + bn(n) + ", লক করা, শীঘ্রই আসছে" : "লেভেল " + bn(n) + ", " + cfg.name + ", শত্রু " + bn(cfg.count) + " জন");
+      if (locked) btn.setAttribute("aria-disabled", "true");
       var stars = completedLevels[n] || 0, starHtml = "";
       for (var s = 1; s <= 3; s++) starHtml += '<span class="' + (s <= stars ? "on" : "") + '">\u2605</span>';
-      btn.innerHTML = '<span class="lvNum">' + n + '</span><span class="lvStars">' + starHtml + '</span><span class="lvMeta">' + THEMES[themeForLevel(n)].label + ' · শত্রু ' + bn(cfg.count) + ' জন</span>';
-      btn.addEventListener("pointerdown", function (e) { e.preventDefault(); selectLevel(n); });
+      btn.innerHTML = (locked ? LOCK_SVG : "") + '<span class="lvNum">' + n + '</span><span class="lvStars">' + starHtml + '</span><span class="lvMeta">' + (locked ? "শীঘ্রই আসছে" : THEMES[themeForLevel(n)].label + ' · শত্রু ' + bn(cfg.count) + ' জন') + '</span>';
+      btn.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        if (locked) { toast("লেভেল " + bn(n) + " শীঘ্রই আসছে, আপাতত লেভেল ১ খেলো"); return; }
+        selectLevel(n);
+      });
       btn.addEventListener("click", function (e) { e.preventDefault(); });
       grid.appendChild(btn);
     });
     var endless = document.createElement("button");
-    endless.className = "levelBtn endless";
-    endless.setAttribute("aria-label", "অসীম মোড");
-    endless.innerHTML = '<span class="lvNum">অসীম মোড</span><span class="lvMeta">লেভেল ১০ এর পর · কতক্ষণ টিকতে পারো দেখো</span>';
-    endless.addEventListener("pointerdown", function (e) { e.preventDefault(); selectLevel(লেভেলS.length + 1); });
+    var endlessLocked = UNLOCKED_LEVELS <= লেভেলS.length;
+    endless.className = "levelBtn endless" + (endlessLocked ? " locked" : "");
+    endless.setAttribute("aria-label", endlessLocked ? "অসীম মোড, লক করা, শীঘ্রই আসছে" : "অসীম মোড");
+    if (endlessLocked) endless.setAttribute("aria-disabled", "true");
+    endless.innerHTML = '<span class="lvNum">অসীম মোড</span>' + (endlessLocked ? LOCK_SVG : "") + '<span class="lvMeta">' + (endlessLocked ? "শীঘ্রই আসছে" : "লেভেল ১০ এর পর · কতক্ষণ টিকতে পারো দেখো") + '</span>';
+    endless.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      if (endlessLocked) { toast("অসীম মোড শীঘ্রই আসছে, আপাতত লেভেল ১ খেলো"); return; }
+      selectLevel(লেভেলS.length + 1);
+    });
     endless.addEventListener("click", function (e) { e.preventDefault(); });
     grid.appendChild(endless);
   }
   function selectLevel(n) {
+    if (n > UNLOCKED_LEVELS) { toast("এই লেভেল শীঘ্রই আসছে, আপাতত লেভেল ১ খেলো"); return; }
     selectedLevel = Math.min(n, লেভেলS.length);
     updateHomeUI();
     startGame(n);
@@ -2884,6 +3044,7 @@
   }
   function goMenu() {
     state = "menu"; setBodyState();
+    l1 = null; hideL1UI();
     clearTimeout(hintTimer);
     document.body.classList.remove("hintOff");
     document.getElementById("pauseOverlay").classList.remove("open");
@@ -4387,6 +4548,16 @@
       drawStreetlight(1640, 1060, -1);
     }
     barrels.forEach(drawBarrel);
+    if (wave === 1 && l1 && l1.pending && state === "playing") {
+      var mp = l1.pending, pulse = 1 + Math.sin(timeNow * 10) * 0.18;
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,93,77,.95)"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(mp.x, mp.y - 4, 42 * pulse, 13 * pulse, 0, 0, 7); ctx.stroke();
+      ctx.fillStyle = "#ff5d4d";
+      ctx.font = "700 34px Rajdhani, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("!", mp.x, mp.y - 58 - Math.abs(Math.sin(timeNow * 6)) * 8);
+      ctx.restore();
+    }
     pickups.forEach(drawPickup);
 
     // grenades
@@ -4540,18 +4711,36 @@
         }
         // level spawning: few at a time, with breathing room between them
         var cfg = levelConfig(wave);
-        if (gameMode === "survival") {
+        if (gameMode === "survival" && wave !== 1) {
           survivalTier = Math.floor(matchTime / 55);
           if (spawnQueue < 4) spawnQueue += 6;
         }
-        if (gameMode === "ctf" && ctf.captures < 2 && spawnQueue === 0 && enemies.length < 2) spawnQueue += 3;
-        if (spawnQueue > 0) {
+        if (gameMode === "ctf" && wave !== 1 && ctf.captures < 2 && spawnQueue === 0 && enemies.length < 2) spawnQueue += 3;
+        if (wave === 1 && l1) {
+          /* One at a time, with a clear warning marker a second before
+             each enemy appears, and breathing room after every kill. */
+          if (spawnQueue > 0 && enemies.length === 0) {
+            spawnTimer -= dt;
+            if (spawnTimer <= 1.0 && !l1.pending) {
+              l1.pending = l1NextSpawnSpot();
+              addFloater(l1.pending.x, l1.pending.y - 96, "শত্রু আসছে", "#ff5d4d", true);
+            }
+            if (spawnTimer <= 0) {
+              spawnEnemy(l1.pending || l1NextSpawnSpot());
+              l1.pending = null;
+              spawnQueue--; spawnTimer = cfg.spawnEvery; updateHUD();
+            }
+          }
+          updateL1(dt);
+        } else if (spawnQueue > 0) {
           spawnTimer -= dt;
           if (spawnTimer <= 0 && enemies.length < effectiveMaxAlive(cfg)) {
             spawnEnemy(); spawnQueue--; spawnTimer = cfg.spawnEvery; updateHUD();
           }
-        } else if (gameMode !== "ctf" && gameMode !== "survival" &&
-                   enemies.length === 0 && !player.dead && waveState === "fighting") {
+        }
+        if ((wave === 1 || (gameMode !== "ctf" && gameMode !== "survival")) &&
+            spawnQueue === 0 && enemies.length === 0 && !player.dead && waveState === "fighting" &&
+            !(wave === 1 && l1 && l1.spawned === 0)) {
           completeLevel();
         }
         while (allyRespawnAt.length && allyRespawnAt[0] <= timeNow) {
@@ -4559,9 +4748,9 @@
           spawnAlly(205, 812, Math.random() < 0.5 ? "rifle" : "smg", pick(["RAFI", "TANVIR", "ARIF", "NAIM"]));
           updateHUD();
         }
-        if (gameMode === "ctf" && !player.dead && waveState === "fighting") updateCTF();
+        if (gameMode === "ctf" && wave !== 1 && !player.dead && waveState === "fighting") updateCTF();
         pickupTimer -= dt;
-        if (pickupTimer <= 0) {
+        if (pickupTimer <= 0 && wave !== 1) {
           pickupTimer = rand(10, 15);
           if (pickups.filter(function (pk) { return !pk.dropped; }).length < 6) {
             var pt = pick(PICKUP_POINTS);
@@ -4621,7 +4810,7 @@
       if (typeof d.bestScore === "number") bestScore = d.bestScore;
       if (d.completedLevels) completedLevels = d.completedLevels;
       if (d.selectedMode && MODES[d.selectedMode]) selectedMode = d.selectedMode;
-      if (d.selectedLevel) selectedLevel = Math.min(Math.max(1, d.selectedLevel), LEVELS.length);
+      if (d.selectedLevel) selectedLevel = Math.min(Math.max(1, d.selectedLevel), লেভেলS.length);
       if (d.uiSettings) uiSettings = Object.assign(uiSettings, d.uiSettings);
       if (typeof d.muted === "boolean" && d.muted !== muted) setMuted(d.muted);
     } catch (e) {}
@@ -4652,7 +4841,7 @@
     bindEl(chip, function () {
       ensureAudio();
       var map = chip.getAttribute("data-map");
-      for (var i = 1; i <= LEVELS.length; i++) if (themeForLevel(i) === map) { selectedLevel = i; break; }
+      for (var i = 1; i <= লেভেলS.length; i++) if (themeForLevel(i) === map) { selectedLevel = i; break; }
       setTheme(map); applyOutfit(); buildLevelGrid(); updateHomeUI(); saveAll();
       toast("ম্যাপ: " + THEMES[map].label + " · লেভেল " + bn(selectedLevel));
     });

@@ -698,6 +698,163 @@
     .statBox .v { font-size: 24px; }
     #bestScore { margin-top: 9px; }
   }
+
+  /* ---------- UI cleanup (v6): one calm palette, thin borders, even spacing ---------- */
+  :root {
+    --panel: rgba(13, 27, 40, .88);
+    --panel-soft: rgba(13, 27, 40, .72);
+    --line: rgba(255, 255, 255, .16);
+    --accent: #ffc21c;
+    --radius: 14px;
+    --shadow: 0 6px 18px rgba(6, 20, 32, .35);
+  }
+  /* HUD panels */
+  .slate { background: var(--panel-soft); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius); }
+  #avatar { width: 60px; height: 60px; border: 2px solid rgba(255,255,255,.75); box-shadow: var(--shadow); }
+  #vitals { clip-path: none; margin-left: -14px; padding: 8px 14px 8px 24px; width: 230px; border-radius: 0 var(--radius) var(--radius) 0; }
+  .bar { height: 13px; border: 1px solid rgba(255,255,255,.35); background: rgba(8,18,28,.65); }
+  #hpFill { background: linear-gradient(180deg, #ff6fae, #e91e7f); }
+  #fuelFill { background: linear-gradient(180deg, #5cc8ff, #1288dd); }
+  #pauseBtn, #muteBtn, #grenadeBtn { background: var(--panel-soft); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  #pauseBtn { width: 46px; height: 46px; }
+  #grenadeBtn { width: 62px; height: 62px; }
+  #grenadeBtn svg { width: 34px; height: 34px; }
+  #waveChip, #timerBox { clip-path: none; border-radius: 12px; }
+  #timerBox { padding: 2px 20px 4px; }
+  #timerVal { font-size: 29px; }
+  .teamPill { transform: none; border-radius: 10px; min-width: 66px; font-size: 21px; box-shadow: var(--shadow); }
+  .teamPill span { transform: none; }
+  #bluePill { background: #2b6fc4; }
+  #redPill { background: #c93a2c; }
+  #weaponPanel { clip-path: none; border-radius: var(--radius); padding: 7px 16px 9px; }
+  #gunSvg { width: 116px; height: 36px; }
+  #reloadWrap { left: 16px; right: 16px; }
+  .feedItem { background: var(--panel-soft); border: 1px solid var(--line); border-radius: 9px; }
+  #hint { background: var(--panel-soft); border: 1px solid var(--line); }
+  /* Touch controls: same family */
+  .stick { background: rgba(10, 20, 30, .42); border: 1.5px solid rgba(255,255,255,.55); box-shadow: var(--shadow); }
+  .stick .knob { background: rgba(255,255,255,.28); border: 1.5px solid rgba(255,255,255,.7); box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+  .stick .arrow { border-bottom-color: rgba(255,255,255,.8); filter: none; }
+  .tBtn { background: rgba(10, 20, 30, .42); border: 1.5px solid rgba(255,255,255,.55); box-shadow: var(--shadow); }
+  .tBtn:active, .tBtn.held { background: rgba(255,194,28,.5); }
+  /* Home: one panel style everywhere */
+  #menuOverlay { padding: calc(12px + var(--pad-t)) calc(16px + var(--pad-r)) calc(14px + var(--pad-b)) calc(16px + var(--pad-l)); }
+  .profileCard, .currencyPill, .gearBtn, .railBtn, .bottomBtn, .levelPill {
+    background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .profileCard { border-radius: var(--radius); padding: 6px 16px 6px 6px; }
+  .profileAvatar { width: 52px; height: 52px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 11px; }
+  .profileName { font-size: 22px; }
+  .xpBar { border: 1px solid rgba(255,255,255,.35); height: 11px; }
+  .xpBar i { background: var(--accent); }
+  .currencyPill { border-radius: 999px; }
+  .currencyPill b { font-size: 20px; min-width: 48px; }
+  .plusBtn { width: 32px; height: 32px; border: none; border-radius: 50%; background: #58c93c; box-shadow: none; font-size: 21px; }
+  .plusBtn:active { transform: scale(.92); box-shadow: none; }
+  .gearBtn { width: 48px; height: 48px; border-radius: var(--radius); }
+  .gearBtn svg { width: 27px; height: 27px; }
+  .leftRail { gap: 8px; }
+  .railBtn, .bottomBtn { border-radius: var(--radius); }
+  .railBtn { width: 112px; padding: 8px 6px 7px; font-size: 13.5px; }
+  .railBtn svg { width: 32px; height: 32px; }
+  .badge { width: 20px; height: 20px; font-size: 12px; top: -6px; right: -6px; border: 2px solid #fff; }
+  .modeStack { gap: 8px; width: 330px; }
+  .modeCard {
+    min-height: 68px; padding: 10px 14px 9px 76px; border-radius: var(--radius);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    background: var(--panel);
+  }
+  .modeCard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+  .modeTdm::before { background: #58c93c; }
+  .modeDm::before { background: #8fa6ba; }
+  .modeCtf::before { background: #e0a83e; }
+  .modeSurv::before { background: #4a7fc9; }
+  .modeTdm, .modeDm, .modeCtf, .modeSurv { background: var(--panel); }
+  .modeCard.selected { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), var(--shadow); transform: none; }
+  .modeCard.selected::after { width: 21px; height: 21px; font-size: 13px; background: var(--accent); border: none; top: 8px; right: 8px; }
+  .modeIcon { width: 46px; height: 46px; left: 16px; filter: none; opacity: .95; }
+  .modeName { font-size: 22px; text-shadow: none; }
+  .modeSub { font-size: 14px; color: #b9d2e4; text-shadow: none; }
+  .homeBottom { gap: 12px; }
+  .bottomBtns { gap: 8px; }
+  .bottomBtn { width: 112px; padding: 8px 6px 7px; font-size: 15px; }
+  .bottomBtn svg { width: 32px; height: 32px; }
+  .playWrap { width: 330px; gap: 8px; }
+  .levelPill { border-radius: 999px; font-size: 14px; padding: 6px 15px; }
+  #playBtn {
+    background: linear-gradient(180deg, #ffd23e, #ffb400);
+    border: none; border-radius: 16px; padding: 10px 26px 12px;
+    font-size: 36px; color: #4a3200; text-shadow: none;
+    box-shadow: 0 5px 0 #c98a00, var(--shadow);
+  }
+  #playBtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c98a00, var(--shadow); }
+  #playSub { font-size: 14px; color: #7a5600; }
+  /* Panels and popups */
+  .panelCard { background: rgba(15, 30, 45, .97); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 22px 54px rgba(0,0,0,.5); }
+  .panelHead h2 { font-size: 27px; }
+  .panelClose { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); }
+  .shopRow, .lbRow { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+  .swatchDot { border: 1.5px solid rgba(255,255,255,.6); }
+  .buyBtn { border: none; border-radius: 11px; background: var(--accent); color: #4a3200; box-shadow: 0 3px 0 #c98a00; }
+  .buyBtn.owned { background: #58c93c; color: #10300a; box-shadow: 0 3px 0 #37911f; }
+  .centerCard { background: rgba(15, 30, 45, .95); border: 1px solid var(--line); border-radius: 18px; }
+  .bigBtn { background: linear-gradient(180deg, #ffd23e, #ffb400); color: #4a3200; border-radius: 14px; box-shadow: 0 5px 0 #c98a00, var(--shadow); }
+  .bigBtn:active { box-shadow: 0 2px 0 #c98a00, var(--shadow); }
+  .ghostBtn { border: 1px solid rgba(255,255,255,.25); border-radius: 12px; }
+  #toast { background: var(--panel); border: 1px solid rgba(255,194,28,.55); }
+  /* Level select: tidy grid, stars, endless */
+  .levelGrid { gap: 10px; }
+  .levelBtn {
+    border: 1px solid var(--line); border-radius: 14px; min-height: 76px; padding: 10px 4px 8px;
+    background: rgba(255,255,255,.06); box-shadow: none;
+  }
+  .levelBtn.mid, .levelBtn.hard { background: rgba(255,255,255,.06); }
+  .levelBtn:active { transform: scale(.97); box-shadow: none; }
+  .levelBtn .lvNum { font-size: 27px; }
+  .levelBtn .lvMeta { font-size: 11.5px; color: #b9d2e4; }
+  .levelBtn .lvStars { display: block; font-size: 13px; letter-spacing: .14em; color: rgba(255,255,255,.25); line-height: 1.3; }
+  .levelBtn .lvStars .on { color: var(--accent); }
+  .levelBtn.done { border-color: rgba(88,201,60,.65); }
+  .levelBtn.done::after { content: none; }
+  .levelBtn.selected { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+  .levelBtn.endless { grid-column: span 5; min-height: 52px; background: rgba(255,194,28,.12); border-color: rgba(255,194,28,.5); }
+  .levelBtn.endless .lvNum { font-size: 20px; display: inline; }
+  .levelBtn.endless .lvMeta { display: inline; margin-left: 8px; font-size: 13px; }
+  .statBox { border-radius: 12px; }
+  .statBox .v { color: var(--accent); }
+  .chip { background: var(--panel-soft); border: 1px solid var(--line); }
+  @media (max-height: 560px), (orientation: portrait) and (pointer: coarse) and (max-width: 900px) {
+    .modeStack, .playWrap { width: 282px; }
+    .modeCard { min-height: 46px; padding: 5px 10px 5px 52px; }
+    .modeIcon { width: 32px; height: 32px; left: 12px; }
+    .modeName { font-size: 16.5px; }
+    .modeSub { font-size: 11px; }
+    #playBtn { font-size: 27px; padding: 7px 18px 8px; border-radius: 13px; }
+    #playSub { font-size: 11.5px; }
+    .railBtn, .bottomBtn { width: 90px; padding: 4px 3px 5px; font-size: 10.5px; border-radius: 12px; }
+    .railBtn svg, .bottomBtn svg { width: 22px; height: 22px; margin-bottom: 1px; }
+    .bottomBtn { font-size: 12px; }
+    .leftRail { gap: 6px; }
+    .profileCard { min-width: 190px; padding: 3px 11px 3px 3px; border-radius: 12px; }
+    .profileAvatar { width: 38px; height: 38px; border-radius: 9px; }
+    .profileName { font-size: 17px; }
+    .profileMeta span { font-size: 12.5px; }
+    .xpBar { width: 78px; height: 9px; }
+    .currencyPill { padding: 3px 4px 3px 8px; gap: 6px; }
+    .currencyPill svg { width: 20px; height: 20px; }
+    .currencyPill b { font-size: 16px; min-width: 36px; }
+    .plusBtn { width: 26px; height: 26px; font-size: 18px; }
+    .gearBtn { width: 38px; height: 38px; border-radius: 11px; }
+    .gearBtn svg { width: 22px; height: 22px; }
+    .badge { width: 18px; height: 18px; font-size: 11px; }
+    .levelPill { font-size: 12px; padding: 4px 11px; }
+    .levelBtn { min-height: 60px; padding: 7px 2px 6px; }
+    .levelBtn .lvNum { font-size: 21px; }
+    .levelBtn.endless { min-height: 44px; }
+    #avatar { width: 50px; height: 50px; }
+    #vitals { width: 190px; }
+    #grenadeBtn { width: 54px; height: 54px; }
+  }
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b1622" />
@@ -1080,7 +1237,7 @@
         <h2>লেভেল বেছে নাও</h2>
         <button class="panelClose" id="levelsClose" aria-label="বন্ধ করো">✕</button>
       </div>
-      <p class="panelIntro">সব লেভেলই খোলা আছে। লেভেল বেছে নিয়ে <b>PLAY</b> চাপো। জঙ্গল, ভাঙা শহর, মরুভূমি আর বরফ, প্রতিটা লেভেলের ম্যাপ আলাদা।</p>
+      <p class="panelIntro">সব লেভেলই খোলা আছে। লেভেলে চাপ দিলেই খেলা শুরু হবে। জঙ্গল, ভাঙা শহর, মরুভূমি আর বরফ, প্রতিটা লেভেলের ম্যাপ আলাদা।</p>
       <div class="levelGrid" id="levelGrid"></div>
       <p class="levelNote"><b>লেভেল ১ সহজ:</b> মাত্র ৩ জন শত্রু, একজন করে দূর থেকে আসবে, আর শুরুতে শিল্ড পাবে। প্রস্তুত হওয়ার সময়ও পাবে, কেউ হুট করে মেরে দেবে না।</p>
       <div class="howto">
@@ -1373,7 +1530,7 @@
     var bd = document.getElementById("badgeDaily"), bc = document.getElementById("badgeCrate");
     if (bd) bd.classList.toggle("on", now >= profile.dailyAt);
     if (bc) bc.classList.toggle("on", now >= profile.crateAt);
-    set("playSub", MODES[selectedMode].name + " · লেভেল " + bn(selectedLevel) + " · " + THEMES[themeForLevel(selectedLevel)].label);
+    set("playSub", MODES[selectedMode].name + " · লেভেল বেছে নাও");
     set("levelPill", "লেভেল " + bn(selectedLevel) + " · " + THEMES[themeForLevel(selectedLevel)].label + " ▾");
     if (document.querySelectorAll) {
       document.querySelectorAll(".modeCard").forEach(function (card) {
@@ -2640,18 +2797,25 @@
       var btn = document.createElement("button");
       btn.className = "levelBtn" + (n >= 8 ? " hard" : n >= 4 ? " mid" : "") + (completedLevels[n] ? " done" : "") + (n === selectedLevel ? " selected" : "");
       btn.setAttribute("aria-label", "লেভেল " + bn(n) + ", " + cfg.name + ", শত্রু " + bn(cfg.count) + " জন");
-      btn.innerHTML = '<span class="lvNum">' + n + '</span><span class="lvMeta">' + THEMES[themeForLevel(n)].label + ' · শত্রু ' + bn(cfg.count) + ' জন</span>';
+      var stars = completedLevels[n] || 0, starHtml = "";
+      for (var s = 1; s <= 3; s++) starHtml += '<span class="' + (s <= stars ? "on" : "") + '">\u2605</span>';
+      btn.innerHTML = '<span class="lvNum">' + n + '</span><span class="lvStars">' + starHtml + '</span><span class="lvMeta">' + THEMES[themeForLevel(n)].label + ' · শত্রু ' + bn(cfg.count) + ' জন</span>';
       btn.addEventListener("pointerdown", function (e) { e.preventDefault(); selectLevel(n); });
       btn.addEventListener("click", function (e) { e.preventDefault(); });
       grid.appendChild(btn);
     });
+    var endless = document.createElement("button");
+    endless.className = "levelBtn endless";
+    endless.setAttribute("aria-label", "অসীম মোড");
+    endless.innerHTML = '<span class="lvNum">অসীম মোড</span><span class="lvMeta">লেভেল ১০ এর পর · কতক্ষণ টিকতে পারো দেখো</span>';
+    endless.addEventListener("pointerdown", function (e) { e.preventDefault(); selectLevel(LEVELS.length + 1); });
+    endless.addEventListener("click", function (e) { e.preventDefault(); });
+    grid.appendChild(endless);
   }
   function selectLevel(n) {
-    selectedLevel = n;
-    buildLevelGrid();
+    selectedLevel = Math.min(n, LEVELS.length);
     updateHomeUI();
-    document.getElementById("levelsPanel").classList.remove("open");
-    toast("লেভেল " + bn(n) + " · " + THEMES[themeForLevel(n)].label + " বেছে নেওয়া হয়েছে");
+    startGame(n);
   }
   function pauseGame() {
     if (state !== "playing") return;
@@ -2698,7 +2862,7 @@
     });
   }
   function bindButton(id, fn) { bindEl(document.getElementById(id), fn); }
-  bindButton("playBtn", function () { startGame(selectedLevel); });
+  bindButton("playBtn", function () { ensureAudio(); buildLevelGrid(); document.getElementById("levelsPanel").classList.add("open"); });
   bindButton("levelPill", function () { ensureAudio(); buildLevelGrid(); document.getElementById("levelsPanel").classList.add("open"); });
   bindButton("levelsClose", function () { document.getElementById("levelsPanel").classList.remove("open"); });
   bindButton("panelClose", function () { document.getElementById("homePanel").classList.remove("open"); });

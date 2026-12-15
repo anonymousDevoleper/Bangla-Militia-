@@ -4362,16 +4362,17 @@
 <!-- PWA: install button + service worker (added for deployable package) -->
 <style>
   #pwaInstallBtn {
-    position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%); z-index: 9999; display: none;
-    align-items: center; gap: 8px; padding: 12px 22px; border: 0; border-radius: 999px;
-    background: linear-gradient(180deg, #ffd94d, #ffb300); color: #231a00;
-    font-family: "Hind Siliguri", system-ui, sans-serif; font-size: 17px; font-weight: 700;
-    box-shadow: 0 6px 22px rgba(0,0,0,.45); cursor: pointer;
+    position: fixed; right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 9999; display: none;
+    align-items: center; gap: 5px; padding: 6px 12px; border: 0; border-radius: 999px;
+    background: rgba(255, 193, 7, .92); color: #231a00;
+    font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0,0,0,.4); cursor: pointer;
   }
-  #pwaInstallBtn:active { transform: translateX(-50%) scale(.97); }
+  #pwaInstallBtn:active { transform: scale(.97); }
 </style>
-<button id="pwaInstallBtn" type="button">⬇️ অ্যাপ ইনস্টল করো</button>
+<button id="pwaInstallBtn" type="button">⬇ Install app</button>
 <script>
 (function () {
   // Service worker registration (offline cache)

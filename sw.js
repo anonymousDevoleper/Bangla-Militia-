@@ -1,13 +1,16 @@
-// Bangla Militia service worker: offline cache for the whole game.
+// Mini Strike service worker: offline cache for the whole game.
 // Game update korte chaile niche CACHE_VERSION er number baray dao,
 // tahole player ra notun version pabe.
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const CACHE_NAME = "mini-strike-" + CACHE_VERSION;
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/icon.svg",
+  "./icons/icon.svg",
   "./icons/icon.svg",
 ];
 

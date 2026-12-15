@@ -54,7 +54,7 @@
       display: flex; align-items: center; gap: 9px;
       position: fixed; z-index: 60; left: 50%;
       bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      transform: translateX(-50%);
+      transform: translateX(-50%) rotate(90deg);
       background: rgba(8, 20, 32, .94); color: #fff; font-weight: 700; font-size: 15.5px;
       padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,217,77,.55);
       box-shadow: 0 10px 28px rgba(0,0,0,.45);
@@ -4371,6 +4371,10 @@
     box-shadow: 0 3px 10px rgba(0,0,0,.4); cursor: pointer;
   }
   #pwaInstallBtn:active { transform: scale(.97); }
+  @media (orientation: portrait) and (pointer: coarse) and (max-width: 900px) {
+    #pwaInstallBtn { transform: rotate(90deg); transform-origin: center; right: -18px; bottom: 64px; }
+    #pwaInstallBtn:active { transform: rotate(90deg) scale(.97); }
+  }
 </style>
 <button id="pwaInstallBtn" type="button">⬇ Install app</button>
 <script>
